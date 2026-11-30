@@ -9,26 +9,43 @@
 ## 1. Identificación del Problema
 
 ### 1.1 Descripción de la situación actual
-En muchas instituciones educativas y centros de formación, la gestión académica se realiza mediante hojas de cálculo dispersas, documentos físicos o sistemas desconectados. Esto dificulta el control unificado de aprendices, instructores, programas de formación, cursos, matrículas, evaluaciones y calificaciones.
+En muchas instituciones educativas, la administración de matrículas, calificaciones e informes académicos se realiza mediante hojas de cálculo dispersas, documentos físicos o herramientas desconectadas. Esto dificulta el control centralizado de la información y retrasa el seguimiento oportuno del desempeño estudiantil.
 
 ### 1.2 Problemas principales detectados
-- **Descentralización de la información:** Datos duplicados o desactualizados entre áreas administrativas e instructores.
-- **Seguimiento reactivo del rendimiento:** La detección de aprendices con bajo rendimiento ocurre tarde (al finalizar el curso), cuando ya es difícil aplicar planes de mejoramiento.
-- **Carga operativa en informes:** Los instructores y coordinadores invierten mucho tiempo consolidando notas y redactando informes académicos manuales.
-- **Falta de visualización analítica:** Ausencia de tableros con indicadores gráficos en tiempo real sobre promedios, tasas de aprobación y alertas tempranas.
+- **Gestión dispersa de matrículas y notas:** Información duplicada, desactualizada o propensa a errores al consolidar calificaciones manualmente.
+- **Demora en la generación de informes:** Instructores, coordinadores y directivos invierten demasiado tiempo recopilando datos para emitir reportes académicos.
+- **Detección tardía de bajo rendimiento:** El seguimiento reactivo impide identificar a tiempo a los aprendices en riesgo académico para aplicar planes de mejora.
+- **Falta de indicadores centralizados:** Ausencia de estadísticas e indicadores en tiempo real para apoyar la toma de decisiones institucionales.
 
 ### 1.3 Solución propuesta
-Construir una **Plataforma Web de Gestión Académica** centralizada en **Laravel + MySQL + Blade + Bootstrap + Chart.js**, que administre todo el ciclo académico e integre una **API de Inteligencia Artificial** para analizar el desempeño estudiantil, detectar alertas tempranas de bajo rendimiento y generar informes académicos automáticos.
+Desarrollar una **Plataforma Web de Gestión Académica** centralizada en **Laravel + MySQL + Blade + Bootstrap + Chart.js**, enfocada en el manejo integral de matrículas, notas e informes, e integrando una **API de Inteligencia Artificial** para analizar el desempeño estudiantil, generar informes automáticos e identificar situaciones de bajo rendimiento.
 
 ---
 
-## 2. Identificación de Usuarios y Roles
+## 2. Identificación de Usuarios y Módulos del MVP
 
-| Rol | Descripción | Responsabilidades principales en la plataforma |
-| :--- | :--- | :--- |
-| **Administrador Académico** | Personal encargado de la gestión institucional y configuración general. | Administrar usuarios (aprendices e instructores), crear programas de formación, configurar cursos, gestionar matrículas, consultar métricas globales y generar informes institucionales con IA. |
-| **Instructor** | Docente o formador asignado a uno o más cursos. | Consultar sus cursos asignados y aprendices matriculados, crear evaluaciones, registrar y actualizar calificaciones, revisar estadísticas de su grupo y generar análisis de desempeño con IA. |
-| **Aprendiz** | Estudiante matriculado en programas y cursos de la institución. | Consultar sus cursos matriculados, revisar sus evaluaciones y calificaciones, visualizar su evolución académica en gráficos y consultar su retroalimentación/informe de rendimiento. |
+### 2.1 Usuarios y Responsabilidades
+
+| Usuario | Responsabilidades |
+| :--- | :--- |
+| **1. Administrador** | Gestiona usuarios, roles, permisos y configuración general de la plataforma. Tiene acceso completo al sistema. |
+| **2. Coordinador académico** | Administra programas, cursos, fichas, instructores y aprendices. Supervisa los procesos académicos. |
+| **3. Instructor** | Gestiona sus cursos asignados, registra evaluaciones, ingresa calificaciones y realiza seguimiento a los aprendices. |
+| **4. Aprendiz** | Consulta sus cursos, calificaciones, evaluaciones, historial y progreso académico. |
+| **5. Director académico** | Consulta estadísticas generales, indicadores de rendimiento y reportes institucionales para la toma de decisiones. |
+
+### 2.2 Módulos del Sistema
+
+| Módulo | Funcionalidades principales |
+| :--- | :--- |
+| **1. Usuarios** | Registro, autenticación, roles y permisos |
+| **2. Aprendices** | Información personal, documentos y estado |
+| **3. Instructores** | Registro, especialidades y asignaciones |
+| **4. Programas** | Creación y administración de programas |
+| **5. Cursos** | Fichas, grupos, competencias y asignaciones |
+| **6. Matrículas** | Inscripción de aprendices a cursos |
+| **7. Evaluaciones** | Actividades, calificaciones y seguimiento |
+| **8. Reportes** | Estadísticas, informes y análisis con IA |
 
 ---
 
