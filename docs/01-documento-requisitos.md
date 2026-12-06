@@ -52,52 +52,118 @@ Desarrollar una **Plataforma Web de Gestión Académica** centralizada en **Lara
 ## 3. Requisitos Funcionales (RF)
 
 ### Módulo 1: Usuarios
-- **RF-01:** El sistema debe permitir el inicio y cierre de sesión mediante correo electrónico y contraseña, aplicando control de acceso basado en los 5 roles del MVP (`administrador`, `coordinador_academico`, `instructor`, `aprendiz`, `director_academico`).
-- **RF-02:** El **Administrador** debe poder registrar, consultar, editar, asignar roles/permisos y activar/inactivar usuarios en la plataforma.
-- **RF-03:** Cada usuario autenticado debe poder consultar su perfil y actualizar sus datos básicos de contacto y contraseña.
+- **RF-01:** El sistema debe permitir el inicio y cierre de sesión mediante correo electrónico y contraseña.
+- **RF-02:** El sistema debe aplicar control de acceso basado en los 5 roles del MVP (`administrador`, `coordinador_academico`, `instructor`, `aprendiz`, `director_academico`).
+- **RF-03:** El **Administrador** debe poder registrar nuevos usuarios asignándoles un rol específico y estado inicial.
+- **RF-04:** El **Administrador** debe poder consultar, filtrar por rol/estado y buscar usuarios por nombre, correo o documento.
+- **RF-05:** El **Administrador** debe poder editar la información, cambiar el rol y activar/inactivar cuentas de usuario.
+- **RF-06:** El sistema debe impedir que un usuario inactivo inicie sesión, mostrando un mensaje informativo.
+- **RF-07:** Todo usuario autenticado debe poder consultar su perfil, actualizar sus datos de contacto y cambiar su contraseña validando la actual.
 
 ### Módulo 2: Aprendices
-- **RF-04:** El **Administrador** y el **Coordinador académico** deben poder registrar, consultar, editar y gestionar la información personal, documento de identidad y estado (`activo`, `inactivo`, `retirado`) de los aprendices.
-- **RF-05:** El sistema debe validar que el número de documento y el correo electrónico del aprendiz sean únicos.
+- **RF-08:** El **Administrador** y el **Coordinador académico** deben poder registrar aprendices con su información personal (nombres, apellidos, tipo y número de documento, correo, teléfono y dirección).
+- **RF-09:** El sistema debe validar que el número de documento y el correo electrónico del aprendiz sean únicos.
+- **RF-10:** El **Administrador** y el **Coordinador académico** deben poder consultar, buscar y editar la ficha de información personal de cada aprendiz.
+- **RF-11:** El sistema debe permitir gestionar documentos adjuntos o referencias documentales asociadas al perfil del aprendiz.
+- **RF-12:** El **Administrador** y el **Coordinador académico** deben poder actualizar el estado académico del aprendiz (`activo`, `inactivo`, `retirado`, `egresado`).
+- **RF-13:** El sistema debe permitir consultar la hoja de vida académica del aprendiz con sus cursos matriculados e historial de estados.
 
 ### Módulo 3: Instructores
-- **RF-06:** El **Administrador** y el **Coordinador académico** deben poder registrar, consultar, editar y gestionar instructores, incluyendo sus especialidades y estado.
-- **RF-07:** El sistema debe permitir asignar instructores a uno o más cursos/fichas y consultar su carga académica asignada.
+- **RF-14:** El **Administrador** y el **Coordinador académico** deben poder registrar instructores con sus datos personales, profesión y especialidad académica.
+- **RF-15:** El **Administrador** y el **Coordinador académico** deben poder editar la información, especialidades y estado (`activo`, `inactivo`) de los instructores.
+- **RF-16:** El sistema debe permitir filtrar y buscar instructores por nombre, documento o especialidad.
+- **RF-17:** El **Administrador** y el **Coordinador académico** deben poder asignar un instructor responsable a cada curso o ficha.
+- **RF-18:** El sistema debe mostrar al **Instructor** y a los roles directivos la carga académica (listado de cursos/fichas asignados) por instructor.
+- **RF-19:** El sistema debe impedir asignar un curso a un usuario que no tenga el rol `instructor` en estado activo.
 
 ### Módulo 4: Programas
-- **RF-08:** El **Administrador** y el **Coordinador académico** deben poder crear, listar, editar y activar/inactivar programas de formación (código único, nombre, nivel, duración y descripción).
+- **RF-20:** El **Administrador** y el **Coordinador académico** deben poder crear programas de formación con código único, nombre, nivel (`técnico`, `tecnólogo`, `curso corto`, `diplomado`), duración en meses y descripción.
+- **RF-21:** El **Administrador** y el **Coordinador académico** deben poder consultar, buscar y editar la información de los programas de formación.
+- **RF-22:** El **Administrador** y el **Coordinador académico** deben poder activar o inactivar programas de formación sin eliminar su historial.
+- **RF-23:** El sistema debe mostrar en el detalle de cada programa el listado de cursos o fichas asociados y la cantidad total de aprendices vinculados.
+- **RF-24:** El sistema debe validar que el código del programa de formación sea único antes de guardarlo.
 
 ### Módulo 5: Cursos
-- **RF-09:** El **Administrador** y el **Coordinador académico** deben poder crear, listar, editar y gestionar cursos (fichas/grupos) asociados a un programa de formación, definiendo competencias, fechas de inicio/fin, instructor asignado y estado (`activo`, `finalizado`, `inactivo`).
+- **RF-25:** El **Administrador** y el **Coordinador académico** deben poder crear cursos (fichas o grupos) asociados obligatoriamente a un programa de formación activo.
+- **RF-26:** El sistema debe registrar para cada curso su código único/ficha, nombre, competencias asociadas, fecha de inicio, fecha de finalización, cupo máximo y estado (`activo`, `finalizado`, `inactivo`).
+- **RF-27:** El sistema debe validar que la fecha de finalización de un curso sea posterior a su fecha de inicio.
+- **RF-28:** El **Administrador** y el **Coordinador académico** deben poder editar los datos del curso, cambiar su instructor asignado o actualizar su estado.
+- **RF-29:** El **Instructor** debe poder consultar únicamente el detalle y las competencias de los cursos que tiene asignados.
+- **RF-30:** El **Coordinador académico** y el **Director académico** deben poder filtrar cursos por programa, instructor y estado.
 
 ### Módulo 6: Matrículas
-- **RF-10:** El **Administrador** y el **Coordinador académico** deben poder matricular aprendices activos en cursos disponibles, impidiendo matrículas duplicadas del mismo aprendiz en un mismo curso.
-- **RF-11:** El sistema debe permitir consultar el listado de aprendices matriculados por curso y el historial de matrículas por aprendiz, gestionando el estado de la matrícula (`activa`, `retirada`, `aprobada`, `reprobada`).
+- **RF-31:** El **Administrador** y el **Coordinador académico** deben poder matricular aprendices activos en cursos con estado `activo`.
+- **RF-32:** El sistema debe impedir matricular al mismo aprendiz más de una vez en un mismo curso.
+- **RF-33:** El sistema debe validar el cupo máximo disponible del curso antes de confirmar una nueva matrícula.
+- **RF-34:** El sistema debe registrar automáticamente la fecha de matrícula, estado inicial (`activa`) y promedio inicial (`0.00`).
+- **RF-35:** El **Administrador** y el **Coordinador académico** deben poder cambiar el estado de una matrícula (`activa`, `retirada`, `aprobada`, `reprobada`) dejando constancia de la actualización.
+- **RF-36:** El sistema debe permitir consultar la lista de aprendices matriculados por curso y el historial completo de matrículas de un aprendiz.
 
 ### Módulo 7: Evaluaciones
-- **RF-12:** El **Instructor** (en sus cursos asignados) y el **Administrador** deben poder crear, editar y eliminar actividades evaluativas dentro de un curso, especificando título, descripción, fecha y porcentaje de ponderación.
-- **RF-13:** El sistema debe validar que la suma de los porcentajes de las evaluaciones de un curso no supere el **100%**.
-- **RF-14:** El **Instructor** debe poder registrar y actualizar las calificaciones de cada aprendiz en la escala de **`0.0` a `5.0`** (nota mínima aprobatoria **`3.0`**), incluyendo observaciones cualitativas.
-- **RF-15:** El sistema debe calcular automáticamente el promedio ponderado acumulado de cada aprendiz y marcar como **"En riesgo académico"** a quienes tengan promedio inferior a **`3.0`**.
-- **RF-16:** El **Aprendiz** debe poder consultar sus cursos, evaluaciones, calificaciones, observaciones, historial y progreso académico.
+- **RF-37:** El **Instructor** (en sus cursos asignados) y el **Administrador** deben poder crear actividades evaluativas indicando título, descripción, fecha de evaluación y porcentaje de ponderación.
+- **RF-38:** El sistema debe validar que la suma de porcentajes (`weight_percentage`) de todas las evaluaciones de un curso no supere el **100%**.
+- **RF-39:** El sistema debe mostrar en pantalla el porcentaje ya asignado y el porcentaje disponible del curso al crear o editar evaluaciones.
+- **RF-40:** El **Instructor** y el **Administrador** deben poder editar o eliminar una evaluación mientras no tenga calificaciones asociadas o confirmando su recalculo.
+- **RF-41:** El **Instructor** debe poder registrar y actualizar las calificaciones de los aprendices matriculados en una evaluación dentro de la escala de **`0.0` a `5.0`**.
+- **RF-42:** El sistema debe validar que ninguna calificación ingresada sea menor a `0.0` ni mayor a `5.0`.
+- **RF-43:** El **Instructor** debe poder registrar observaciones cualitativas por cada calificación ingresada.
+- **RF-44:** El sistema debe calcular y actualizar automáticamente el promedio ponderado acumulado (`final_average`) de cada aprendiz en el curso al guardar o modificar una nota.
+- **RF-45:** El sistema debe identificar y marcar automáticamente como **"En riesgo académico"** a los aprendices cuyo promedio acumulado sea inferior a la nota mínima aprobatoria (**`3.0`**).
+- **RF-46:** El **Aprendiz** debe poder consultar sus cursos matriculados, el detalle de sus evaluaciones, calificaciones obtenidas, observaciones del instructor y su progreso acumulado.
 
 ### Módulo 8: Reportes
-- **RF-17:** El sistema debe mostrar un **Dashboard estadístico** con gráficos interactivos en **Chart.js** adaptados al rol (promedios por curso, distribución de rendimiento y alertas tempranas), permitiendo al **Director académico** y **Coordinador académico** consultar estadísticas generales e indicadores institucionales.
-- **RF-18:** El sistema debe integrar una **API de Inteligencia Artificial** para generar informes académicos y análisis de desempeño (por aprendiz o por curso), identificando fortalezas, debilidades, nivel de riesgo (`bajo`, `medio`, `alto`) y recomendaciones pedagógicas.
-- **RF-19:** La generación de nuevos informes y análisis con Inteligencia Artificial estará habilitada **exclusivamente para el rol Administrador**.
-- **RF-20:** El sistema debe almacenar el historial de informes generados por la IA en la base de datos para su consulta por los roles directivos/autorizados y permitir su impresión o exportación a PDF.
+- **RF-47:** El sistema debe mostrar un **Dashboard principal** adaptado a cada uno de los 5 roles con indicadores clave (KPIs) relevantes.
+- **RF-48:** El sistema debe renderizar gráficos estadísticos interactivos con **Chart.js** (promedio por curso, distribución de rendimiento óptimo/regular/en riesgo y evolución de calificaciones).
+- **RF-49:** El **Director académico**, **Coordinador académico** y **Administrador** deben poder consultar estadísticas institucionales, tasas de aprobación/reprobación y listados de aprendices en riesgo académico.
+- **RF-50:** El sistema debe integrar una **API de Inteligencia Artificial** para generar informes académicos y análisis de desempeño (individual por aprendiz o grupal por curso), determinando nivel de riesgo (`bajo`, `medio`, `alto`), resumen ejecutivo y recomendaciones pedagógicas.
+- **RF-51:** La acción de generar nuevos informes y análisis mediante Inteligencia Artificial estará restringida **exclusivamente al rol Administrador**.
+- **RF-52:** El sistema debe almacenar el historial de informes generados por la IA en la base de datos para su consulta por los roles autorizados y ofrecer una vista lista para imprimir o exportar a PDF.
 
 ---
 
 ## 4. Requisitos No Funcionales (RNF)
 
-- **RNF-01 (Arquitectura y Mantenibilidad):** El backend debe desarrollarse en PHP con el framework **Laravel** siguiendo el patrón MVC, migraciones, seeders y separación de lógica de negocio en servicios (especialmente para el cliente de la API de IA).
-- **RNF-02 (Seguridad y Control de Acceso):** Las contraseñas deben almacenarse cifradas (bcrypt/Argon2), los formularios deben incluir protección CSRF, las consultas deben prevenir inyección SQL mediante Eloquent/Query Builder y todas las rutas deben protegerse con middlewares de autenticación y autorización estricta para los 5 roles.
-- **RNF-03 (Usabilidad y Diseño Responsivo):** La interfaz construida con **Blade, HTML5, CSS3, JavaScript y Bootstrap** debe ser responsiva (escritorio, tablet y móvil), clara e intuitiva.
-- **RNF-04 (Rendimiento):** Las vistas principales, listados paginados y gráficos de **Chart.js** deben cargar en menos de 2 segundos en condiciones normales de red local, optimizando consultas con *eager loading* en Eloquent.
-- **RNF-05 (Integridad de Datos):** La base de datos **MySQL** debe garantizar integridad referencial mediante llaves foráneas, restricciones únicas y validaciones de escala (`0.0`–`5.0`) y porcentajes (`<= 100%`) tanto en cliente como en servidor.
-- **RNF-06 (Resiliencia de API Externa):** Las llamadas a la API de Inteligencia Artificial deben manejar tiempos de espera (*timeouts*), errores de conexión y límites de cuota sin bloquear el resto de la plataforma, mostrando mensajes claros al Administrador.
-- **RNF-07 (Control de Versiones):** Todo el código fuente y documentación debe gestionarse con **Git y GitHub** siguiendo el flujo de ramas (`main`, `develop`, `qa` y ramas específicas por funcionalidad) mediante commits descriptivos.
+### Seguridad y Control de Acceso
+- **RNF-01:** Las contraseñas de todos los usuarios deben almacenarse cifradas mediante hash seguro (`bcrypt` o `Argon2id`) usando los mecanismos nativos de Laravel.
+- **RNF-02:** Todos los formularios web deben incluir tokens de protección contra ataques CSRF (*Cross-Site Request Forgery*).
+- **RNF-03:** Todas las consultas a la base de datos deben ejecutarse mediante Eloquent ORM o Query Builder con parámetros enlazados para prevenir inyección SQL.
+- **RNF-04:** Todas las vistas Blade deben escapar las salidas de datos por defecto (`{{ }}`) para prevenir ataques XSS (*Cross-Site Scripting*).
+- **RNF-05:** Todas las rutas privadas deben estar protegidas por middlewares de autenticación y verificación estricta de rol (retornando HTTP 403 ante accesos no autorizados).
+- **RNF-06:** Las credenciales sensibles (base de datos, clave de API de IA, correo) deben gestionarse exclusivamente mediante variables de entorno (`.env`) y nunca incluirse en el repositorio Git.
+- **RNF-07:** Las sesiones de usuario deben expirar tras un periodo configurable de inactividad y regenerar su identificador al iniciar sesión.
+
+### Arquitectura y Mantenibilidad
+- **RNF-08:** El backend debe desarrollarse en **PHP 8.2+** con el framework **Laravel** siguiendo el patrón arquitectónico MVC.
+- **RNF-09:** La estructura de la base de datos debe gestionarse mediante **migraciones** y **seeders** versionados en Laravel.
+- **RNF-10:** Las validaciones de entrada de formularios deben centralizarse en clases `FormRequest` de Laravel, además de contar con validación en frontend.
+- **RNF-11:** La integración con la API de Inteligencia Artificial y el cálculo de promedios ponderados deben encapsularse en clases de servicio dedicadas (`Services`) desacopladas de los controladores.
+- **RNF-12:** El código debe seguir los estándares de estilo **PSR-12** y mantener nombres descriptivos en clases, métodos, rutas y variables.
+
+### Usabilidad y Experiencia de Usuario
+- **RNF-13:** Las interfaces construidas con **Blade, HTML5, CSS3, JavaScript y Bootstrap** deben ser 100% responsivas, adaptándose correctamente a escritorio, tablet y móvil.
+- **RNF-14:** La navegación debe mantener una estructura consistente (menú lateral/superior según rol) con un máximo de 3 clics para llegar a cualquier módulo principal.
+- **RNF-15:** Toda acción de creación, edición o eliminación debe mostrar retroalimentación visual clara al usuario (alertas de éxito, advertencia o error).
+- **RNF-16:** Las acciones destructivas o cambios críticos (inactivar usuario, eliminar evaluación, cambiar estado de matrícula) deben solicitar confirmación previa mediante modal o diálogo.
+- **RNF-17:** Los listados extensos (aprendices, cursos, matrículas, informes) deben incluir paginación, búsqueda y filtros combinables.
+- **RNF-18:** Los reportes y vistas de informes con IA deben contar con estilos de impresión (`@media print`) para facilitar su exportación limpia a PDF desde el navegador.
+
+### Rendimiento y Escalabilidad
+- **RNF-19:** Las vistas principales del sistema deben cargar en menos de 2 segundos en entorno local bajo condiciones normales.
+- **RNF-20:** Las consultas con relaciones en Eloquent deben utilizar carga ansiosa (*eager loading* con `with()`) para evitar el problema de consultas `N+1`.
+- **RNF-21:** Los endpoints o datos consumidos por **Chart.js** deben entregar únicamente los agregados necesarios para optimizar la memoria y velocidad de renderizado.
+- **RNF-22:** La arquitectura debe permitir escalar hacia nuevos módulos académicos o nuevas integraciones de proveedores de IA sin reescribir el núcleo del sistema.
+
+### Base de Datos e Integridad
+- **RNF-23:** El sistema debe utilizar **MySQL** como motor de base de datos relacional con codificación `utf8mb4_unicode_ci`.
+- **RNF-24:** Todas las relaciones entre tablas deben garantizar integridad referencial mediante llaves foráneas (`FOREIGN KEY`) y restricciones únicas (`UNIQUE`) apropiadas.
+- **RNF-25:** Las calificaciones y promedios deben almacenarse con precisión decimal exacta (`DECIMAL(4,2)`) para evitar errores de redondeo en escala `0.0`–`5.0`.
+- **RNF-26:** El sistema debe priorizar el borrado lógico o cambio de estado (`activo`/`inactivo`) frente al borrado físico en entidades con historial académico.
+
+### Disponibilidad, Resiliencia de IA y Calidad
+- **RNF-27:** Las peticiones HTTP a la API externa de Inteligencia Artificial deben configurar un tiempo límite (*timeout*) máximo de 30 segundos y manejar errores de red o cuota sin bloquear la aplicación.
+- **RNF-28:** Ante un fallo de la API de IA, el sistema debe registrar el error en los logs de Laravel y mostrar un mensaje amigable al Administrador.
+- **RNF-29:** El sistema debe ser compatible con los navegadores modernos actuales (Google Chrome, Microsoft Edge, Mozilla Firefox).
+- **RNF-30:** Todo el desarrollo y la documentación deben versionarse en **Git y GitHub** utilizando el flujo de ramas (`main`, `develop`, `qa` y ramas específicas por funcionalidad) y commits descriptivos.
 
 ---
 
