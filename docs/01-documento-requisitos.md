@@ -173,6 +173,8 @@ Desarrollar una **Plataforma Web de Gestión Académica** centralizada en **Lara
 
 ```mermaid
 erDiagram
+    USERS ||--o| INSTRUCTOR_PROFILES : "tiene perfil docente"
+    USERS ||--o{ APPRENTICE_DOCUMENTS : "adjunta (apprentice_id)"
     USERS ||--o{ COURSES : "instruye (instructor_id)"
     USERS ||--o{ ENROLLMENTS : "se matricula (apprentice_id)"
     USERS ||--o{ AI_REPORTS : "solicita (requested_by)"
@@ -184,12 +186,35 @@ erDiagram
 
     USERS {
         bigint id PK
+        string document_type
         string document_number UK
         string name
         string email UK
         string password
-        enum role "admin, instructor, apprentice"
+        enum role "administrador, coordinador_academico, instructor, aprendiz, director_academico"
         string phone
+        string address
+        enum status "activo, inactivo, retirado, egresado"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    APPRENTICE_DOCUMENTS {
+        bigint id PK
+        bigint apprentice_id FK
+        string document_name
+        string document_type
+        string file_path
+        timestamp uploaded_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    INSTRUCTOR_PROFILES {
+        bigint id PK
+        bigint user_id FK
+        string profession
+        string specialty
         boolean is_active
         timestamp created_at
         timestamp updated_at
@@ -199,7 +224,7 @@ erDiagram
         bigint id PK
         string code UK
         string name
-        string level
+        enum level "tecnico, tecnologo, curso_corto, diplomado"
         int duration_months
         text description
         boolean is_active
@@ -213,10 +238,11 @@ erDiagram
         bigint instructor_id FK
         string code UK
         string name
-        text description
+        text competencies
+        int max_capacity
         date start_date
         date end_date
-        enum status "active, finished, inactive"
+        enum status "activo, finalizado, inactivo"
         timestamp created_at
         timestamp updated_at
     }
@@ -226,8 +252,9 @@ erDiagram
         bigint apprentice_id FK
         bigint course_id FK
         date enrollment_date
-        enum status "active, withdrawn, passed, failed"
-        decimal final_average
+        enum status "activa, retirada, aprobada, reprobada"
+        decimal final_average "0.00 - 5.00"
+        boolean is_at_risk "promedio < 3.00"
         timestamp created_at
         timestamp updated_at
     }
@@ -237,8 +264,8 @@ erDiagram
         bigint course_id FK
         string title
         text description
-        decimal weight_percentage
-        decimal max_score
+        decimal weight_percentage "suma <= 100"
+        decimal max_score "5.00"
         date evaluation_date
         timestamp created_at
         timestamp updated_at
@@ -248,7 +275,7 @@ erDiagram
         bigint id PK
         bigint enrollment_id FK
         bigint evaluation_id FK
-        decimal score
+        decimal score "0.00 - 5.00"
         text observations
         timestamp graded_at
         timestamp created_at
@@ -260,7 +287,7 @@ erDiagram
         bigint requested_by FK
         string target_type "apprentice, course"
         bigint target_id
-        enum risk_level "low, medium, high"
+        enum risk_level "bajo, medio, alto"
         longtext summary
         longtext recommendations
         json metrics_snapshot
@@ -272,10 +299,12 @@ erDiagram
 
 ### 5.2 Diccionario Resumido de Entidades
 
-1. **`users`**: Centraliza los usuarios del sistema diferenciados por `role` (`admin`, `instructor`, `apprentice`).
-2. **`training_programs`**: Representa los programas de formación académica (ej. *Tecnólogo en Análisis y Desarrollo de Software*).
-3. **`courses`**: Representa los cursos o materias pertenecientes a un programa de formación y dirigidos por un instructor.
-4. **`enrollments`**: Tabla intermedia con atributos propios que vincula a un aprendiz con un curso, guardando fecha, estado y promedio acumulado (`final_average`). Restricción única `(apprentice_id, course_id)`.
-5. **`evaluations`**: Actividades evaluativas de un curso con su porcentaje de peso (`weight_percentage`) y nota máxima (`max_score`).
-6. **`grades`**: Calificaciones obtenidas por una matrícula (`enrollment_id`) en una evaluación específica (`evaluation_id`). Restricción única `(enrollment_id, evaluation_id)`.
-7. **`ai_reports`**: Historial de análisis e informes generados por la API de Inteligencia Artificial, indicando nivel de riesgo, resumen ejecutivo y recomendaciones.
+1. **`users`**: Centraliza todos los usuarios del sistema diferenciados por los 5 roles del MVP (`administrador`, `coordinador_academico`, `instructor`, `aprendiz`, `director_academico`), documento único y estado.
+2. **`apprentice_documents`**: Almacena los documentos de soporte asociados a la ficha de cada aprendiz.
+3. **`instructor_profiles`**: Registra la profesión, especialidad académica y disponibilidad de los instructores.
+4. **`training_programs`**: Representa los programas de formación académica con código único, nivel, duración y estado.
+5. **`courses`**: Representa los cursos o fichas pertenecientes a un programa, con competencias, cupo máximo (`max_capacity`), fechas e instructor asignado.
+6. **`enrollments`**: Tabla de matrículas con restricción única `(apprentice_id, course_id)`, fecha, estado, promedio ponderado (`final_average` en escala `0.00`–`5.00`) e indicador de riesgo (`is_at_risk` cuando `< 3.00`).
+7. **`evaluations`**: Actividades evaluativas de un curso con porcentaje (`weight_percentage`, cuya suma por curso es `<= 100%`) y nota máxima (`5.00`).
+8. **`grades`**: Calificaciones obtenidas por una matrícula en una evaluación (`0.00`–`5.00`) junto con observaciones cualitativas. Restricción única `(enrollment_id, evaluation_id)`.
+9. **`ai_reports`**: Historial de análisis e informes generados por la API de IA (solicitados exclusivamente por el rol `administrador`), con nivel de riesgo, resumen ejecutivo y recomendaciones.
