@@ -24,14 +24,15 @@
     .sidebar .nav-link {
       color: #cbd5e1;
       border-radius: 0.5rem;
-      margin-bottom: 0.25rem;
-      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.2rem;
+      padding: 0.55rem 0.85rem;
       cursor: pointer;
+      font-size: 0.92rem;
       transition: all 0.15s ease;
     }
     .sidebar .nav-link:hover,
     .sidebar .nav-link.active {
-      background-color: rgba(37, 99, 235, 0.25);
+      background-color: rgba(37, 99, 235, 0.28);
       color: #ffffff;
     }
     .card-stat {
@@ -39,47 +40,44 @@
       border-radius: 0.85rem;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
-    .badge-risk-high {
-      background-color: #fee2e2;
-      color: #b91c1c;
-    }
-    .badge-risk-medium {
-      background-color: #fef3c7;
-      color: #b45309;
-    }
-    .badge-risk-low {
-      background-color: #dcfce7;
-      color: #15803d;
-    }
+    .badge-risk-high { background-color: #fee2e2; color: #b91c1c; }
+    .badge-risk-medium { background-color: #fef3c7; color: #b45309; }
+    .badge-risk-low { background-color: #dcfce7; color: #15803d; }
     .ai-box {
       background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
       border: 1px solid #bfdbfe;
       border-radius: 0.85rem;
     }
-    .view-section {
-      display: none;
-    }
-    .view-section.active {
-      display: block;
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    @media print {
+      .no-print, .sidebar { display: none !important; }
+      main { width: 100% !important; max-width: 100% !important; flex: 0 0 100% !important; }
     }
   </style>
 </head>
 <body>
 
-<!-- Barra superior para cambio rápido de vista en el prototipo -->
-<div class="bg-dark text-white py-2 px-3 d-flex flex-wrap justify-content-between align-items-center small">
+<!-- Barra superior del prototipo -->
+<div class="bg-dark text-white py-2 px-3 d-flex flex-wrap justify-content-between align-items-center small no-print">
   <div>
-    <span class="badge bg-primary me-2">PROTOTIPO SPRINT 1</span>
-    <span>Plataforma de Gestión Académica con IA (HTML5 + Bootstrap 5 + Chart.js)</span>
+    <span class="badge bg-primary me-2">PROTOTIPO MVP</span>
+    <span>Plataforma de Gestión Académica (8 Módulos • 5 Roles • Escala 0.0–5.0)</span>
   </div>
   <div class="d-flex align-items-center gap-2 mt-1 mt-md-0">
-    <span>Simular vista:</span>
-    <button class="btn btn-sm btn-outline-light" onclick="toggleLogin(true)">Pantalla Login</button>
-    <button class="btn btn-sm btn-primary" onclick="toggleLogin(false)">App Principal</button>
+    <label for="quick-role" class="mb-0 text-secondary">Rol activo:</label>
+    <select id="quick-role" class="form-select form-select-sm bg-secondary text-white border-0" style="width: auto;" onchange="applyRole(this.value)">
+      <option value="administrador" selected>Administrador</option>
+      <option value="coordinador_academico">Coordinador académico</option>
+      <option value="instructor">Instructor</option>
+      <option value="aprendiz">Aprendiz</option>
+      <option value="director_academico">Director académico</option>
+    </select>
+    <button class="btn btn-sm btn-outline-light" onclick="toggleLogin(true)">Ver Login</button>
   </div>
 </div>
 
-<!-- VISTA LOGIN -->
+<!-- PANTALLA LOGIN -->
 <div id="login-screen" class="container py-5 d-none">
   <div class="row justify-content-center align-items-center" style="min-height: 75vh;">
     <div class="col-md-5 col-lg-4">
@@ -89,23 +87,25 @@
             <i class="bi bi-mortarboard-fill fs-3"></i>
           </div>
           <h4 class="fw-bold mb-1">Gestión Académica</h4>
-          <p class="text-muted small mb-0">Ingresa con tu cuenta institucional</p>
+          <p class="text-muted small mb-0">Inicia sesión con tu cuenta institucional</p>
         </div>
-        <form onsubmit="event.preventDefault(); toggleLogin(false);">
+        <form onsubmit="event.preventDefault(); loginAsSelected();">
           <div class="mb-3">
             <label class="form-label small fw-semibold">Correo electrónico</label>
-            <input type="email" class="form-control" value="instructor@institucion.edu.co" required />
+            <input type="email" class="form-control" value="usuario@institucion.edu.co" required />
           </div>
           <div class="mb-3">
             <label class="form-label small fw-semibold">Contraseña</label>
             <input type="password" class="form-control" value="••••••••" required />
           </div>
           <div class="mb-3">
-            <label class="form-label small fw-semibold">Rol de demostración</label>
+            <label class="form-label small fw-semibold">Simular rol del MVP</label>
             <select id="demo-role" class="form-select form-select-sm">
-              <option value="Administrador">Administrador Académico</option>
-              <option value="Instructor" selected>Instructor</option>
-              <option value="Aprendiz">Aprendiz</option>
+              <option value="administrador" selected>1. Administrador</option>
+              <option value="coordinador_academico">2. Coordinador académico</option>
+              <option value="instructor">3. Instructor</option>
+              <option value="aprendiz">4. Aprendiz</option>
+              <option value="director_academico">5. Director académico</option>
             </select>
           </div>
           <button type="submit" class="btn btn-primary w-100 fw-semibold">
@@ -121,7 +121,7 @@
 <div id="app-shell" class="container-fluid">
   <div class="row">
     <!-- Sidebar -->
-    <aside class="col-md-3 col-lg-2 sidebar p-3 d-flex flex-column">
+    <aside class="col-md-3 col-lg-2 sidebar p-3 d-flex flex-column no-print">
       <div class="d-flex align-items-center gap-2 mb-4 px-2">
         <i class="bi bi-mortarboard-fill fs-4 text-primary"></i>
         <div>
@@ -130,92 +130,108 @@
         </div>
       </div>
 
-      <ul class="nav flex-column flex-grow-1">
-        <li class="nav-item">
-          <a class="nav-link active" onclick="showView('dashboard', this)">
+      <ul class="nav flex-column flex-grow-1" id="sidebar-menu">
+        <li class="nav-item" data-roles="administrador,coordinador_academico,instructor,aprendiz,director_academico">
+          <a class="nav-link active" data-view="dashboard" onclick="showView('dashboard', this)">
             <i class="bi bi-speedometer2 me-2"></i> Dashboard
           </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" onclick="showView('programas', this)">
-            <i class="bi bi-journal-bookmark me-2"></i> Programas y Cursos
+        <li class="nav-item" data-roles="administrador">
+          <a class="nav-link" data-view="usuarios" onclick="showView('usuarios', this)">
+            <i class="bi bi-shield-lock me-2"></i> 1. Usuarios
           </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" onclick="showView('aprendices', this)">
-            <i class="bi bi-people me-2"></i> Aprendices y Matrículas
+        <li class="nav-item" data-roles="administrador,coordinador_academico">
+          <a class="nav-link" data-view="aprendices" onclick="showView('aprendices', this)">
+            <i class="bi bi-people me-2"></i> 2. Aprendices
           </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" onclick="showView('calificaciones', this)">
-            <i class="bi bi-clipboard2-check me-2"></i> Evaluaciones y Notas
+        <li class="nav-item" data-roles="administrador,coordinador_academico">
+          <a class="nav-link" data-view="instructores" onclick="showView('instructores', this)">
+            <i class="bi bi-person-workspace me-2"></i> 3. Instructores
           </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" onclick="showView('ia', this)">
-            <i class="bi bi-stars me-2"></i> Informes con IA
+        <li class="nav-item" data-roles="administrador,coordinador_academico,director_academico">
+          <a class="nav-link" data-view="programas" onclick="showView('programas', this)">
+            <i class="bi bi-diagram-3 me-2"></i> 4. Programas
+          </a>
+        </li>
+        <li class="nav-item" data-roles="administrador,coordinador_academico,instructor,director_academico">
+          <a class="nav-link" data-view="cursos" onclick="showView('cursos', this)">
+            <i class="bi bi-journal-bookmark me-2"></i> 5. Cursos / Fichas
+          </a>
+        </li>
+        <li class="nav-item" data-roles="administrador,coordinador_academico">
+          <a class="nav-link" data-view="matriculas" onclick="showView('matriculas', this)">
+            <i class="bi bi-card-checklist me-2"></i> 6. Matrículas
+          </a>
+        </li>
+        <li class="nav-item" data-roles="administrador,coordinador_academico,instructor,aprendiz">
+          <a class="nav-link" data-view="evaluaciones" onclick="showView('evaluaciones', this)">
+            <i class="bi bi-clipboard2-check me-2"></i> 7. Evaluaciones
+          </a>
+        </li>
+        <li class="nav-item" data-roles="administrador,coordinador_academico,director_academico">
+          <a class="nav-link" data-view="reportes" onclick="showView('reportes', this)">
+            <i class="bi bi-stars me-2"></i> 8. Reportes e IA
           </a>
         </li>
       </ul>
 
       <div class="border-top border-secondary pt-3 mt-3 px-2 small">
-        <div class="fw-semibold" id="current-user-name">Carlos Mendoza</div>
-        <div class="text-secondary" id="current-user-role">Rol: Instructor</div>
+        <div class="fw-semibold" id="current-user-name">Admin Principal</div>
+        <div class="text-secondary" id="current-user-role">Rol: Administrador</div>
       </div>
     </aside>
 
     <!-- Contenido principal -->
     <main class="col-md-9 col-lg-10 p-4">
 
-      <!-- 1. DASHBOARD -->
+      <!-- 0. DASHBOARD -->
       <section id="view-dashboard" class="view-section active">
         <div class="d-flex justify-content-between align-items-center mb-4">
           <div>
             <h3 class="fw-bold mb-0">Panel Académico</h3>
-            <p class="text-muted small mb-0">Resumen general de rendimiento y alertas tempranas</p>
+            <p class="text-muted small mb-0">Indicadores clave, rendimiento (escala 0.0–5.0) y alertas tempranas (&lt; 3.0)</p>
           </div>
-          <button class="btn btn-primary btn-sm" onclick="showView('ia', document.querySelectorAll('.sidebar .nav-link')[4])">
-            <i class="bi bi-stars me-1"></i> Generar Informe IA
-          </button>
+          <span class="badge bg-light text-dark border px-3 py-2">Nota mínima aprobatoria: <strong>3.0</strong></span>
         </div>
 
-        <!-- KPIs -->
         <div class="row g-3 mb-4">
           <div class="col-sm-6 col-xl-3">
             <div class="card card-stat p-3">
               <div class="text-muted small">Aprendices Activos</div>
               <div class="fs-3 fw-bold">148</div>
-              <span class="text-success small"><i class="bi bi-arrow-up"></i> 12% este trimestre</span>
+              <span class="text-success small"><i class="bi bi-check-circle"></i> 4 programas activos</span>
             </div>
           </div>
           <div class="col-sm-6 col-xl-3">
             <div class="card card-stat p-3">
-              <div class="text-muted small">Cursos en Curso</div>
+              <div class="text-muted small">Cursos / Fichas Activas</div>
               <div class="fs-3 fw-bold">8</div>
-              <span class="text-muted small">3 programas de formación</span>
+              <span class="text-muted small">6 instructores asignados</span>
             </div>
           </div>
           <div class="col-sm-6 col-xl-3">
             <div class="card card-stat p-3">
               <div class="text-muted small">Promedio Institucional</div>
               <div class="fs-3 fw-bold text-primary">3.85 <small class="fs-6 text-muted">/ 5.0</small></div>
-              <span class="text-success small">Meta mínima: 3.00</span>
+              <span class="text-success small">Por encima del umbral (3.0)</span>
             </div>
           </div>
           <div class="col-sm-6 col-xl-3">
             <div class="card card-stat p-3 border-start border-danger border-4">
-              <div class="text-muted small">Alertas Bajo Rendimiento</div>
+              <div class="text-muted small">Aprendices en Riesgo</div>
               <div class="fs-3 fw-bold text-danger">14</div>
-              <span class="text-danger small">Promedio inferior a 3.0</span>
+              <span class="text-danger small">Promedio &lt; 3.0</span>
             </div>
           </div>
         </div>
 
-        <!-- Gráficos Chart.js -->
         <div class="row g-3">
           <div class="col-lg-8">
             <div class="card card-stat p-3 h-100">
-              <h6 class="fw-bold mb-3">Promedio Académico por Curso</h6>
+              <h6 class="fw-bold mb-3">Promedio Académico por Curso (Escala 0.0 - 5.0)</h6>
               <canvas id="barChart" height="120"></canvas>
             </div>
           </div>
@@ -228,259 +244,264 @@
         </div>
       </section>
 
-      <!-- 2. PROGRAMAS Y CURSOS -->
-      <section id="view-programas" class="view-section">
+      <!-- 1. MÓDULO USUARIOS -->
+      <section id="view-usuarios" class="view-section">
         <div class="d-flex justify-content-between align-items-center mb-4">
           <div>
-            <h3 class="fw-bold mb-0">Programas de Formación y Cursos</h3>
-            <p class="text-muted small mb-0">Administración de oferta académica e instructores asignados</p>
+            <h3 class="fw-bold mb-0">1. Gestión de Usuarios, Roles y Permisos</h3>
+            <p class="text-muted small mb-0">Administración exclusiva del rol Administrador</p>
           </div>
-          <button class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i> Nuevo Curso</button>
+          <button class="btn btn-primary btn-sm" onclick="alert('Prototipo: Modal para registrar usuario y asignar rol.')">
+            <i class="bi bi-person-plus me-1"></i> Nuevo Usuario
+          </button>
         </div>
-
         <div class="card card-stat p-3">
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
               <thead class="table-light">
-                <tr>
-                  <th>Código</th>
-                  <th>Curso</th>
-                  <th>Programa de Formación</th>
-                  <th>Instructor</th>
-                  <th>Matriculados</th>
-                  <th>Estado</th>
-                </tr>
+                <tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><code>ADS-101</code></td>
-                  <td class="fw-semibold">Desarrollo Web con Laravel</td>
-                  <td>Tecnólogo en ADSO</td>
-                  <td>Carlos Mendoza</td>
-                  <td>32</td>
-                  <td><span class="badge bg-success">Activo</span></td>
-                </tr>
-                <tr>
-                  <td><code>ADS-102</code></td>
-                  <td class="fw-semibold">Bases de Datos Relacionales</td>
-                  <td>Tecnólogo en ADSO</td>
-                  <td>Laura Gómez</td>
-                  <td>30</td>
-                  <td><span class="badge bg-success">Activo</span></td>
-                </tr>
-                <tr>
-                  <td><code>SEG-201</code></td>
-                  <td class="fw-semibold">Fundamentos de Ciberseguridad</td>
-                  <td>Técnico en Sistemas</td>
-                  <td>Andrés Ruiz</td>
-                  <td>25</td>
-                  <td><span class="badge bg-secondary">Finalizado</span></td>
-                </tr>
+                <tr><td>Julio Casanova</td><td>admin@institucion.edu.co</td><td><span class="badge bg-dark">Administrador</span></td><td><span class="badge bg-success">Activo</span></td><td><button class="btn btn-sm btn-outline-secondary">Editar</button></td></tr>
+                <tr><td>Elena Ríos</td><td>coordinacion@institucion.edu.co</td><td><span class="badge bg-info text-dark">Coordinador académico</span></td><td><span class="badge bg-success">Activo</span></td><td><button class="btn btn-sm btn-outline-secondary">Editar</button></td></tr>
+                <tr><td>Carlos Mendoza</td><td>cmendoza@institucion.edu.co</td><td><span class="badge bg-primary">Instructor</span></td><td><span class="badge bg-success">Activo</span></td><td><button class="btn btn-sm btn-outline-secondary">Editar</button></td></tr>
+                <tr><td>Valentina Torres</td><td>vtorres@institucion.edu.co</td><td><span class="badge bg-secondary">Aprendiz</span></td><td><span class="badge bg-success">Activo</span></td><td><button class="btn btn-sm btn-outline-secondary">Editar</button></td></tr>
+                <tr><td>Ricardo Silva</td><td>direccion@institucion.edu.co</td><td><span class="badge bg-warning text-dark">Director académico</span></td><td><span class="badge bg-success">Activo</span></td><td><button class="btn btn-sm btn-outline-secondary">Editar</button></td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- 3. APRENDICES Y MATRÍCULAS -->
+      <!-- 2. MÓDULO APRENDICES -->
       <section id="view-aprendices" class="view-section">
         <div class="d-flex justify-content-between align-items-center mb-4">
           <div>
-            <h3 class="fw-bold mb-0">Aprendices y Seguimiento</h3>
-            <p class="text-muted small mb-0">Listado de aprendices matriculados y estado de riesgo académico</p>
+            <h3 class="fw-bold mb-0">2. Gestión de Aprendices</h3>
+            <p class="text-muted small mb-0">Información personal, documentos de soporte y estado académico</p>
           </div>
-          <div class="d-flex gap-2">
-            <input type="search" class="form-control form-control-sm" placeholder="Buscar aprendiz..." />
-            <button class="btn btn-primary btn-sm text-nowrap"><i class="bi bi-person-plus me-1"></i> Matricular</button>
-          </div>
+          <button class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i> Registrar Aprendiz</button>
         </div>
-
         <div class="card card-stat p-3">
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
               <thead class="table-light">
-                <tr>
-                  <th>Documento</th>
-                  <th>Aprendiz</th>
-                  <th>Curso</th>
-                  <th>Promedio</th>
-                  <th>Estado Rendimiento</th>
-                  <th>Acción</th>
-                </tr>
+                <tr><th>Documento</th><th>Nombre Completo</th><th>Correo</th><th>Documentos</th><th>Estado</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>1004589210</td>
-                  <td class="fw-semibold">Sofía Ramírez</td>
-                  <td>Desarrollo Web con Laravel</td>
-                  <td class="fw-bold text-success">4.45</td>
-                  <td><span class="badge badge-risk-low">Óptimo</span></td>
-                  <td><button class="btn btn-sm btn-outline-primary" onclick="showView('ia', document.querySelectorAll('.sidebar .nav-link')[4])">Analizar IA</button></td>
-                </tr>
-                <tr>
-                  <td>1007823411</td>
-                  <td class="fw-semibold">Mateo Vargas</td>
-                  <td>Desarrollo Web con Laravel</td>
-                  <td class="fw-bold text-warning">3.15</td>
-                  <td><span class="badge badge-risk-medium">Seguimiento</span></td>
-                  <td><button class="btn btn-sm btn-outline-primary" onclick="showView('ia', document.querySelectorAll('.sidebar .nav-link')[4])">Analizar IA</button></td>
-                </tr>
-                <tr class="table-danger bg-opacity-10">
-                  <td>1009123456</td>
-                  <td class="fw-semibold">Valentina Torres</td>
-                  <td>Desarrollo Web con Laravel</td>
-                  <td class="fw-bold text-danger">2.35</td>
-                  <td><span class="badge badge-risk-high">En Riesgo</span></td>
-                  <td><button class="btn btn-sm btn-danger" onclick="showView('ia', document.querySelectorAll('.sidebar .nav-link')[4])">Diagnóstico IA</button></td>
-                </tr>
+                <tr><td>1004589210</td><td class="fw-semibold">Sofía Ramírez</td><td>sramirez@institucion.edu.co</td><td><span class="badge bg-light text-dark border"><i class="bi bi-file-earmark-pdf text-danger"></i> 2 adjuntos</span></td><td><span class="badge bg-success">Activo</span></td></tr>
+                <tr><td>1007823411</td><td class="fw-semibold">Mateo Vargas</td><td>mvargas@institucion.edu.co</td><td><span class="badge bg-light text-dark border"><i class="bi bi-file-earmark-pdf text-danger"></i> 2 adjuntos</span></td><td><span class="badge bg-success">Activo</span></td></tr>
+                <tr><td>1009123456</td><td class="fw-semibold">Valentina Torres</td><td>vtorres@institucion.edu.co</td><td><span class="badge bg-light text-dark border"><i class="bi bi-file-earmark-pdf text-danger"></i> 1 adjunto</span></td><td><span class="badge bg-success">Activo</span></td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- 4. EVALUACIONES Y CALIFICACIONES -->
-      <section id="view-calificaciones" class="view-section">
+      <!-- 3. MÓDULO INSTRUCTORES -->
+      <section id="view-instructores" class="view-section">
         <div class="d-flex justify-content-between align-items-center mb-4">
           <div>
-            <h3 class="fw-bold mb-0">Evaluaciones y Calificaciones</h3>
-            <p class="text-muted small mb-0">Curso: <strong>Desarrollo Web con Laravel (ADS-101)</strong></p>
+            <h3 class="fw-bold mb-0">3. Gestión de Instructores</h3>
+            <p class="text-muted small mb-0">Registro, especialidades y asignaciones a cursos</p>
+          </div>
+          <button class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i> Registrar Instructor</button>
+        </div>
+        <div class="card card-stat p-3">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr><th>Documento</th><th>Instructor</th><th>Especialidad</th><th>Cursos Asignados</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>79451230</td><td class="fw-semibold">Carlos Mendoza</td><td>Desarrollo Web / Laravel</td><td>2 cursos activos</td><td><span class="badge bg-success">Activo</span></td></tr>
+                <tr><td>52841920</td><td class="fw-semibold">Laura Gómez</td><td>Bases de Datos MySQL</td><td>2 cursos activos</td><td><span class="badge bg-success">Activo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MÓDULO PROGRAMAS -->
+      <section id="view-programas" class="view-section">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h3 class="fw-bold mb-0">4. Programas de Formación</h3>
+            <p class="text-muted small mb-0">Creación y administración de la oferta académica</p>
+          </div>
+          <button class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i> Nuevo Programa</button>
+        </div>
+        <div class="card card-stat p-3">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr><th>Código</th><th>Programa</th><th>Nivel</th><th>Duración</th><th>Cursos</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ADSO-2026</code></td><td class="fw-semibold">Análisis y Desarrollo de Software</td><td>Tecnólogo</td><td>24 meses</td><td>5</td><td><span class="badge bg-success">Activo</span></td></tr>
+                <tr><td><code>SIS-2026</code></td><td class="fw-semibold">Sistemas y Redes</td><td>Técnico</td><td>12 meses</td><td>3</td><td><span class="badge bg-success">Activo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MÓDULO CURSOS -->
+      <section id="view-cursos" class="view-section">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h3 class="fw-bold mb-0">5. Cursos, Fichas y Competencias</h3>
+            <p class="text-muted small mb-0">Gestión de grupos, fechas, cupos e instructores asignados</p>
+          </div>
+          <button class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i> Nuevo Curso / Ficha</button>
+        </div>
+        <div class="card card-stat p-3">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr><th>Ficha</th><th>Curso</th><th>Programa</th><th>Instructor</th><th>Cupo</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ADS-101</code></td><td class="fw-semibold">Desarrollo Web con Laravel</td><td>ADSO-2026</td><td>Carlos Mendoza</td><td>32 / 35</td><td><span class="badge bg-success">Activo</span></td></tr>
+                <tr><td><code>ADS-102</code></td><td class="fw-semibold">Bases de Datos Relacionales</td><td>ADSO-2026</td><td>Laura Gómez</td><td>30 / 35</td><td><span class="badge bg-success">Activo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. MÓDULO MATRÍCULAS -->
+      <section id="view-matriculas" class="view-section">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h3 class="fw-bold mb-0">6. Matrículas</h3>
+            <p class="text-muted small mb-0">Inscripción de aprendices a cursos con validación de cupo y duplicados</p>
+          </div>
+          <button class="btn btn-primary btn-sm"><i class="bi bi-person-check me-1"></i> Nueva Matrícula</button>
+        </div>
+        <div class="card card-stat p-3">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr><th>Aprendiz</th><th>Curso / Ficha</th><th>Fecha</th><th>Promedio</th><th>Estado Matrícula</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="fw-semibold">Sofía Ramírez</td><td>ADS-101 — Desarrollo Web</td><td>01/10/2026</td><td class="fw-bold text-success">4.45</td><td><span class="badge bg-primary">Activa</span></td></tr>
+                <tr><td class="fw-semibold">Mateo Vargas</td><td>ADS-101 — Desarrollo Web</td><td>01/10/2026</td><td class="fw-bold text-warning">3.15</td><td><span class="badge bg-primary">Activa</span></td></tr>
+                <tr><td class="fw-semibold">Valentina Torres</td><td>ADS-101 — Desarrollo Web</td><td>02/10/2026</td><td class="fw-bold text-danger">2.35</td><td><span class="badge bg-danger">Activa (En riesgo)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MÓDULO EVALUACIONES -->
+      <section id="view-evaluaciones" class="view-section">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h3 class="fw-bold mb-0">7. Evaluaciones y Calificaciones (0.0 – 5.0)</h3>
+            <p class="text-muted small mb-0">Curso: <strong>ADS-101 Desarrollo Web con Laravel</strong> • Nota mínima aprobatoria: <strong>3.0</strong></p>
           </div>
           <button class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i> Crear Evaluación</button>
         </div>
 
         <div class="row g-3 mb-4">
-          <div class="col-md-4">
-            <div class="card card-stat p-3">
-              <div class="d-flex justify-content-between">
-                <span class="fw-semibold">Taller 1: Rutas y MVC</span>
-                <span class="badge bg-primary">25%</span>
-              </div>
-              <small class="text-muted">Fecha: 15/11/2026 • Máx: 5.0</small>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card card-stat p-3">
-              <div class="d-flex justify-content-between">
-                <span class="fw-semibold">Parcial Práctico CRUD</span>
-                <span class="badge bg-primary">35%</span>
-              </div>
-              <small class="text-muted">Fecha: 25/11/2026 • Máx: 5.0</small>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card card-stat p-3 border border-dashed">
-              <div class="d-flex justify-content-between">
-                <span class="fw-semibold text-muted">Porcentaje disponible</span>
-                <span class="badge bg-secondary">40%</span>
-              </div>
-              <small class="text-muted">Pendiente por asignar evaluación final</small>
-            </div>
-          </div>
+          <div class="col-md-4"><div class="card card-stat p-3"><div class="d-flex justify-content-between"><span class="fw-semibold">Taller 1: Rutas y MVC</span><span class="badge bg-primary">25%</span></div><small class="text-muted">Escala: 0.0 a 5.0</small></div></div>
+          <div class="col-md-4"><div class="card card-stat p-3"><div class="d-flex justify-content-between"><span class="fw-semibold">Parcial Práctico CRUD</span><span class="badge bg-primary">35%</span></div><small class="text-muted">Escala: 0.0 a 5.0</small></div></div>
+          <div class="col-md-4"><div class="card card-stat p-3 border"><div class="d-flex justify-content-between"><span class="fw-semibold text-muted">Disponible</span><span class="badge bg-secondary">40%</span></div><small class="text-muted">Suma actual: 60% / 100%</small></div></div>
         </div>
 
         <div class="card card-stat p-3">
-          <h6 class="fw-bold mb-3">Registro de Notas — Parcial Práctico CRUD (35%)</h6>
+          <h6 class="fw-bold mb-3">Calificaciones — Parcial Práctico CRUD (35%)</h6>
           <div class="table-responsive">
             <table class="table align-middle mb-0">
               <thead class="table-light">
-                <tr>
-                  <th>Aprendiz</th>
-                  <th style="width: 130px;">Nota (0 - 5.0)</th>
-                  <th>Observaciones</th>
-                </tr>
+                <tr><th>Aprendiz</th><th style="width: 140px;">Nota (0.0–5.0)</th><th>Estado</th><th>Observaciones</th></tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Sofía Ramírez</td>
                   <td><input type="number" step="0.1" max="5" min="0" class="form-control form-control-sm" value="4.6" /></td>
-                  <td><input type="text" class="form-control form-control-sm" value="Excelente estructura de controladores y migraciones." /></td>
+                  <td><span class="badge badge-risk-low">Aprobado</span></td>
+                  <td><input type="text" class="form-control form-control-sm" value="Excelente estructura MVC y migraciones." /></td>
                 </tr>
                 <tr>
                   <td>Mateo Vargas</td>
                   <td><input type="number" step="0.1" max="5" min="0" class="form-control form-control-sm" value="3.1" /></td>
-                  <td><input type="text" class="form-control form-control-sm" value="Cumple requisitos mínimos; reforzar validaciones FormRequest." /></td>
+                  <td><span class="badge badge-risk-medium">Aprobado (Seguimiento)</span></td>
+                  <td><input type="text" class="form-control form-control-sm" value="Cumple lo mínimo; reforzar validaciones FormRequest." /></td>
                 </tr>
                 <tr>
                   <td>Valentina Torres</td>
                   <td><input type="number" step="0.1" max="5" min="0" class="form-control form-control-sm border-danger" value="2.1" /></td>
-                  <td><input type="text" class="form-control form-control-sm" value="Presentó errores en relaciones Eloquent y entrega incompleta." /></td>
+                  <td><span class="badge badge-risk-high">En riesgo (&lt; 3.0)</span></td>
+                  <td><input type="text" class="form-control form-control-sm" value="Dificultades en relaciones Eloquent y entrega parcial." /></td>
                 </tr>
               </tbody>
             </table>
           </div>
           <div class="text-end mt-3">
-            <button class="btn btn-success btn-sm" onclick="alert('Prototipo: Calificaciones guardadas y promedios recalculados.')">
+            <button class="btn btn-success btn-sm" onclick="alert('Prototipo: Calificaciones validadas (0.0 - 5.0) y promedio ponderado recalculado.')">
               <i class="bi bi-save me-1"></i> Guardar Calificaciones
             </button>
           </div>
         </div>
       </section>
 
-      <!-- 5. INFORMES CON INTELIGENCIA ARTIFICIAL -->
-      <section id="view-ia" class="view-section">
+      <!-- 8. MÓDULO REPORTES E IA -->
+      <section id="view-reportes" class="view-section">
         <div class="d-flex justify-content-between align-items-center mb-4">
           <div>
-            <h3 class="fw-bold mb-0"><i class="bi bi-stars text-primary me-2"></i>Análisis e Informes con IA</h3>
-            <p class="text-muted small mb-0">Diagnóstico automatizado de desempeño estudiantil y detección de bajo rendimiento</p>
+            <h3 class="fw-bold mb-0"><i class="bi bi-stars text-primary me-2"></i>8. Reportes, Estadísticas e Informes con IA</h3>
+            <p class="text-muted small mb-0">Generación de análisis con IA habilitada <strong>exclusivamente para el rol Administrador</strong></p>
           </div>
+          <button class="btn btn-sm btn-outline-secondary no-print" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i> Imprimir / PDF
+          </button>
         </div>
 
-        <div class="card card-stat p-4 mb-4">
+        <!-- Panel exclusivo Administrador -->
+        <div id="ai-generator-panel" class="card card-stat p-4 mb-4 no-print">
           <div class="row g-3 align-items-end">
             <div class="col-md-4">
-              <label class="form-label small fw-semibold">Tipo de análisis</label>
+              <label class="form-label small fw-semibold">Tipo de análisis IA</label>
               <select class="form-select">
                 <option selected>Por Aprendiz</option>
                 <option>Por Curso Completo</option>
               </select>
             </div>
             <div class="col-md-5">
-              <label class="form-label small fw-semibold">Seleccionar Aprendiz</label>
+              <label class="form-label small fw-semibold">Objetivo</label>
               <select class="form-select">
-                <option selected>Valentina Torres — Desarrollo Web con Laravel (Prom: 2.35)</option>
-                <option>Mateo Vargas — Desarrollo Web con Laravel (Prom: 3.15)</option>
-                <option>Sofía Ramírez — Desarrollo Web con Laravel (Prom: 4.45)</option>
+                <option selected>Valentina Torres — ADS-101 (Prom: 2.35)</option>
+                <option>Mateo Vargas — ADS-101 (Prom: 3.15)</option>
+                <option>Curso ADS-101 — Desarrollo Web con Laravel</option>
               </select>
             </div>
             <div class="col-md-3">
-              <button class="btn btn-primary w-100" onclick="simulateAI()">
+              <button class="btn btn-primary w-100" onclick="alert('Prototipo: Informe académico generado con la API de IA y guardado en historial.')">
                 <i class="bi bi-cpu me-1"></i> Generar Informe IA
               </button>
             </div>
           </div>
         </div>
 
-        <div id="ai-result" class="ai-box p-4">
+        <!-- Aviso para roles no Administrador -->
+        <div id="ai-restricted-notice" class="alert alert-info d-none no-print">
+          <i class="bi bi-info-circle me-1"></i> Solo el <strong>Administrador</strong> puede generar nuevos análisis con Inteligencia Artificial. Puedes consultar e imprimir el historial de informes generados.
+        </div>
+
+        <div class="ai-box p-4">
           <div class="d-flex justify-content-between align-items-start mb-3">
             <div>
-              <span class="badge bg-primary mb-2">INFORME GENERADO POR IA</span>
+              <span class="badge bg-primary mb-2">INFORME HISTÓRICO IA</span>
               <h5 class="fw-bold mb-0">Diagnóstico Académico: Valentina Torres</h5>
-              <small class="text-muted">Curso: Desarrollo Web con Laravel • Generado: 30/11/2026</small>
+              <small class="text-muted">Curso: ADS-101 • Solicitado por: Administrador • Fecha: 06/12/2026</small>
             </div>
             <span class="badge badge-risk-high fs-6 px-3 py-2">Riesgo: ALTO</span>
           </div>
-
-          <h6 class="fw-bold mt-3">Resumen de Desempeño</h6>
-          <p class="mb-3">
-            La aprendiz presenta un promedio acumulado de <strong>2.35 / 5.00</strong>, ubicándose por debajo del umbral de aprobación (3.00). Se evidencia un descenso entre el Taller 1 (2.7) y el Parcial Práctico CRUD (2.1), asociado principalmente a dificultades en el manejo de relaciones Eloquent y validaciones en Laravel.
-          </p>
-
-          <h6 class="fw-bold">Recomendaciones Pedagógicas</h6>
-          <ul class="mb-3">
-            <li>Programar una sesión de tutoría focalizada en modelado de relaciones (`hasMany`, `belongsTo`) antes de la evaluación final (40%).</li>
-            <li>Asignar un taller práctico guiado de recuperación sobre CRUD completo y validaciones.</li>
-            <li>Realizar seguimiento semanal para asegurar la entrega oportuna del proyecto final.</li>
-          </ul>
-
-          <div class="d-flex gap-2">
-            <button class="btn btn-sm btn-outline-secondary" onclick="window.print()">
-              <i class="bi bi-printer me-1"></i> Imprimir / Guardar PDF
-            </button>
-            <button class="btn btn-sm btn-outline-primary">
-              <i class="bi bi-bookmark-check me-1"></i> Guardar en Historial
-            </button>
-          </div>
+          <p class="mb-2"><strong>Resumen:</strong> Promedio acumulado de <strong>2.35 / 5.0</strong> (por debajo de la nota mínima aprobatoria 3.0). Se observa descenso en el Parcial Práctico CRUD (2.1).</p>
+          <p class="mb-0"><strong>Recomendaciones:</strong> Tutoría focalizada en relaciones Eloquent y taller guiado de recuperación antes de la evaluación final (40%).</p>
         </div>
       </section>
 
@@ -490,70 +511,71 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script>
+  const ROLE_LABELS = {
+    administrador: 'Administrador',
+    coordinador_academico: 'Coordinador académico',
+    instructor: 'Instructor',
+    aprendiz: 'Aprendiz',
+    director_academico: 'Director académico'
+  };
+
   function showView(viewId, linkEl) {
     document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
     document.getElementById('view-' + viewId).classList.add('active');
-    document.querySelectorAll('.sidebar .nav-link').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#sidebar-menu .nav-link').forEach(el => el.classList.remove('active'));
     if (linkEl) linkEl.classList.add('active');
   }
 
+  function applyRole(role) {
+    document.getElementById('quick-role').value = role;
+    document.getElementById('current-user-role').textContent = 'Rol: ' + ROLE_LABELS[role];
+    document.getElementById('current-user-name').textContent = ROLE_LABELS[role] + ' Demo';
+
+    // Mostrar/ocultar módulos según rol
+    document.querySelectorAll('#sidebar-menu .nav-item').forEach(item => {
+      const allowed = item.dataset.roles.split(',');
+      item.style.display = allowed.includes(role) ? 'block' : 'none';
+    });
+
+    // Restringir generación de IA solo al Administrador
+    const isAdmin = role === 'administrador';
+    document.getElementById('ai-generator-panel').classList.toggle('d-none', !isAdmin);
+    document.getElementById('ai-restricted-notice').classList.toggle('d-none', isAdmin);
+
+    // Volver al dashboard al cambiar de rol
+    showView('dashboard', document.querySelector('#sidebar-menu .nav-link[data-view="dashboard"]'));
+  }
+
   function toggleLogin(showLogin) {
-    const loginScreen = document.getElementById('login-screen');
-    const appShell = document.getElementById('app-shell');
-    const roleSelect = document.getElementById('demo-role');
-    if (showLogin) {
-      loginScreen.classList.remove('d-none');
-      appShell.classList.add('d-none');
-    } else {
-      loginScreen.classList.add('d-none');
-      appShell.classList.remove('d-none');
-      if (roleSelect) {
-        document.getElementById('current-user-role').textContent = 'Rol: ' + roleSelect.value;
-      }
-    }
+    document.getElementById('login-screen').classList.toggle('d-none', !showLogin);
+    document.getElementById('app-shell').classList.toggle('d-none', showLogin);
   }
 
-  function simulateAI() {
-    const box = document.getElementById('ai-result');
-    box.style.opacity = '0.5';
-    setTimeout(() => {
-      box.style.opacity = '1';
-    }, 300);
+  function loginAsSelected() {
+    const selectedRole = document.getElementById('demo-role').value;
+    toggleLogin(false);
+    applyRole(selectedRole);
   }
 
-  // Inicialización de gráficos Chart.js
   new Chart(document.getElementById('barChart'), {
     type: 'bar',
     data: {
-      labels: ['Laravel Web', 'Bases de Datos', 'Frontend Bootstrap', 'Análisis de Req.', 'Pruebas Software'],
-      datasets: [{
-        label: 'Promedio del Curso',
-        data: [3.65, 3.92, 4.18, 4.05, 3.45],
-        backgroundColor: '#2563eb',
-        borderRadius: 6
-      }]
+      labels: ['Laravel Web', 'Bases de Datos', 'Frontend Bootstrap', 'Análisis Req.', 'Pruebas'],
+      datasets: [{ label: 'Promedio', data: [3.65, 3.92, 4.18, 4.05, 3.45], backgroundColor: '#2563eb', borderRadius: 6 }]
     },
-    options: {
-      scales: {
-        y: { beginAtZero: true, max: 5 }
-      },
-      plugins: { legend: { display: false } }
-    }
+    options: { scales: { y: { beginAtZero: true, max: 5 } }, plugins: { legend: { display: false } } }
   });
 
   new Chart(document.getElementById('doughnutChart'), {
     type: 'doughnut',
     data: {
       labels: ['Óptimo (≥ 3.8)', 'Regular (3.0 - 3.7)', 'En Riesgo (< 3.0)'],
-      datasets: [{
-        data: [92, 42, 14],
-        backgroundColor: ['#16a34a', '#f59e0b', '#dc2626']
-      }]
+      datasets: [{ data: [92, 42, 14], backgroundColor: ['#16a34a', '#f59e0b', '#dc2626'] }]
     },
-    options: {
-      plugins: { legend: { position: 'bottom' } }
-    }
+    options: { plugins: { legend: { position: 'bottom' } } }
   });
+
+  applyRole('administrador');
 </script>
 </body>
 </html>
