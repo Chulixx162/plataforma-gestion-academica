@@ -1,0 +1,45 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pinto_app
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - pinto_net
+
+  db:
+    image: mysql:8.0
+    container_name: pinto_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: pinto_academico
+      MYSQL_USER: pinto_user
+      MYSQL_PASSWORD: pinto_secret
+      MYSQL_ROOT_PASSWORD: root_secret
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_secret"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    networks:
+      - pinto_net
+
+volumes:
+  mysql_data:
+
+networks:
+  pinto_net:
+    driver: bridge
