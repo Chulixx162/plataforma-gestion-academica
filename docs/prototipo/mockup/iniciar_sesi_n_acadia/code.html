@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión — AcadIA Gestión Académica</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563eb',
+        'on-primary': '#ffffff',
+        'primary-hover': '#1d4ed8',
+        'primary-container': '#dbe1ff',
+        'on-primary-container': '#00174b',
+        'sidebar': '#0f172a',
+        'on-sidebar': '#f8fafc',
+        'sidebar-hover': '#1e293b',
+        'sidebar-muted': '#94a3b8',
+        'surface': '#f1f5f9',
+        'on-surface': '#0f172a',
+        'surface-card': '#ffffff',
+        'on-surface-card': '#0f172a',
+        'surface-subtle': '#f8fafc',
+        'on-surface-subtle': '#334155',
+        'on-surface-variant': '#475569',
+        'outline': '#cbd5e1',
+        'outline-variant': '#e2e8f0',
+        'error': '#dc2626',
+        'on-error': '#ffffff',
+        'error-container': '#ffdad6',
+        'on-error-container': '#410002',
+        'warning': '#d97706',
+        'on-warning': '#0f172a',
+        'warning-container': '#ffede3',
+        'on-warning-container': '#4d2600',
+        'success': '#006e2d',
+        'on-success': '#ffffff',
+        'success-container': '#c5ffc8',
+        'on-success-container': '#002109',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[1024px] flex items-center justify-center p-gutter-lg bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <section aria-labelledby="login-title" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card text-on-surface-card border border-outline-variant rounded-md shadow-sm w-full max-w-md p-gutter-xl">
+      <header class="flex flex-col items-center text-center gap-gutter-xs mb-gutter-lg">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-primary text-on-primary mb-gutter-xs">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">school</span>
+        </div>
+        <p class="font-label text-label-lg text-primary" data-design-text-token="label-lg">AcadIA</p>
+        <h1 id="login-title" class="font-headline text-headline-lg text-on-surface-card" data-design-text-token="headline-lg">Gestión Académica</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Ingresa tus credenciales institucionales para continuar</p>
+      </header>
+
+      <form action="#" method="post" class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+        <!-- Correo electrónico -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Correo electrónico</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none">mail</span>
+            <input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="usuario@acadia.edu.co" class="w-full pl-10 pr-3.5 py-2.5 bg-surface-card text-on-surface-card placeholder-on-surface-variant border border-outline rounded font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change ease-state-change">
+          </div>
+        </label>
+
+        <!-- Contraseña -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Contraseña</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none">lock</span>
+            <input id="password-input" type="password" name="password" required autocomplete="current-password" placeholder="••••••••" class="w-full pl-10 pr-11 py-2.5 bg-surface-card text-on-surface-card placeholder-on-surface-variant border border-outline rounded font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change ease-state-change">
+            <button type="button" id="toggle-password" aria-label="Mostrar contraseña" class="absolute right-2.5 inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface-card focus:outline-none focus:ring-2 focus:ring-primary">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <!-- Selector de rol -->
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Rol de acceso</span>
+          <select name="role" class="w-full px-3.5 py-2.5 bg-surface-card text-on-surface-card border border-outline rounded font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors duration-state-change ease-state-change">
+            <option value="administrador" data-design-text-token="body-md">Administrador</option>
+            <option value="instructor" data-design-text-token="body-md">Instructor</option>
+            <option value="aprendiz" data-design-text-token="body-md">Aprendiz</option>
+          </select>
+        </label>
+
+        <div class="pt-gutter-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+            <span data-design-text-token="label-lg">Iniciar Sesión</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-password');
+      const pwdInput = document.getElementById('password-input');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      if (toggleBtn && pwdInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isPassword = pwdInput.type === 'password';
+          pwdInput.type = isPassword ? 'text' : 'password';
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Ocultar contraseña' : 'Mostrar contraseña');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

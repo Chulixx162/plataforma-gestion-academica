@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Gestión de Usuarios — AcadIA Gestión Académica</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563eb',
+        'on-primary': '#ffffff',
+        'primary-hover': '#1d4ed8',
+        'primary-container': '#dbe1ff',
+        'on-primary-container': '#00174b',
+        'sidebar': '#0f172a',
+        'on-sidebar': '#f8fafc',
+        'sidebar-hover': '#1e293b',
+        'sidebar-muted': '#94a3b8',
+        'surface': '#f1f5f9',
+        'on-surface': '#0f172a',
+        'surface-card': '#ffffff',
+        'on-surface-card': '#0f172a',
+        'surface-subtle': '#f8fafc',
+        'on-surface-subtle': '#334155',
+        'on-surface-variant': '#475569',
+        'outline': '#cbd5e1',
+        'outline-variant': '#e2e8f0',
+        'error': '#dc2626',
+        'on-error': '#ffffff',
+        'error-container': '#ffdad6',
+        'on-error-container': '#410002',
+        'warning': '#d97706',
+        'on-warning': '#0f172a',
+        'warning-container': '#ffede3',
+        'on-warning-container': '#4d2600',
+        'success': '#006e2d',
+        'on-success': '#ffffff',
+        'success-container': '#c5ffc8',
+        'on-success-container': '#002109',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Barra lateral oscura (#0f172a) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between border-r border-sidebar-hover" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Marca lateral -->
+        <div class="px-gutter-md py-gutter-lg border-b border-sidebar-hover flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline text-title-lg text-on-sidebar leading-tight" data-design-text-token="title-lg">AcadIA</p>
+            <p class="font-body text-label-md text-sidebar-muted" data-design-text-token="label-md">Gestión Académica</p>
+          </div>
+        </div>
+
+        <!-- Navegación principal -->
+        <nav aria-label="Navegación principal" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-sidebar hover:bg-sidebar-hover font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-sidebar-muted shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">Panel Académico</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-lg">1. Gestión de Usuarios</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-sidebar hover:bg-sidebar-hover font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-sidebar-muted shrink-0" aria-hidden="true">group</span>
+            <span data-design-text-token="body-md">2. Gestión de Aprendices</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-sidebar hover:bg-sidebar-hover font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-sidebar-muted shrink-0" aria-hidden="true">co_present</span>
+            <span data-design-text-token="body-md">3. Gestión de Instructores</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-sidebar hover:bg-sidebar-hover font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-sidebar-muted shrink-0" aria-hidden="true">auto_stories</span>
+            <span data-design-text-token="body-md">4. Programas de Formación</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-sidebar hover:bg-sidebar-hover font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-sidebar-muted shrink-0" aria-hidden="true">library_books</span>
+            <span data-design-text-token="body-md">5. Cursos, Fichas y Competencias</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-sidebar hover:bg-sidebar-hover font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-sidebar-muted shrink-0" aria-hidden="true">assignment_turned_in</span>
+            <span data-design-text-token="body-md">6. Matrículas</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-sidebar hover:bg-sidebar-hover font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-sidebar-muted shrink-0" aria-hidden="true">grading</span>
+            <span data-design-text-token="body-md">7. Evaluaciones y Calificaciones</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-sidebar hover:bg-sidebar-hover font-body text-body-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-sidebar-muted shrink-0" aria-hidden="true">insights</span>
+            <span data-design-text-token="body-md">8. Reportes e Informes con IA</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Pie de sesión en barra lateral -->
+      <div class="p-gutter-md border-t border-sidebar-hover flex items-center gap-gutter-sm">
+        <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sidebar-hover text-on-sidebar shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </div>
+        <div class="min-w-0">
+          <p class="font-label text-label-lg text-on-sidebar" data-design-text-token="label-lg">Coordinación</p>
+          <p class="font-body text-label-md text-sidebar-muted" data-design-text-token="label-md">Administrador</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Encabezado superior -->
+      <header class="bg-surface-card border-b border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">1. Gestión de Usuarios</h1>
+        </div>
+        <div>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 bg-primary hover:bg-primary-hover text-on-primary rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 shrink-0">
+            <span data-design-text-token="label-lg">+ Nuevo Usuario</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Contenido principal -->
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <section aria-label="Listado de usuarios" data-component-id="card-table" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline-variant rounded-md shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-outline-variant">
+                  <th scope="col" class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-variant uppercase tracking-wide" data-design-text-token="label-md">Nombre</th>
+                  <th scope="col" class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-variant uppercase tracking-wide" data-design-text-token="label-md">Correo</th>
+                  <th scope="col" class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-variant uppercase tracking-wide" data-design-text-token="label-md">Rol</th>
+                  <th scope="col" class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-variant uppercase tracking-wide" data-design-text-token="label-md">Estado</th>
+                  <th scope="col" class="px-gutter-lg py-3.5 font-label text-label-md text-on-surface-variant uppercase tracking-wide text-right" data-design-text-token="label-md">Acciones</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-lg py-4 font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Carolina Mendoza Ríos</td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">cmendoza@acadia.edu.co</td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Administrador</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Activo</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="inline-flex items-center px-3 py-1.5 rounded border border-outline bg-surface-card hover:bg-surface-subtle text-on-surface-card font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Editar</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-lg py-4 font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Julián Restrepo Gómez</td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">jrestrepo@acadia.edu.co</td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Instructor</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Activo</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="inline-flex items-center px-3 py-1.5 rounded border border-outline bg-surface-card hover:bg-surface-subtle text-on-surface-card font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Editar</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-lg py-4 font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Valentina Suárez Pardo</td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">vsuarez@acadia.edu.co</td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-subtle border border-outline text-on-surface-subtle font-label text-label-md" data-design-text-token="label-md">Aprendiz</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Activo</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="inline-flex items-center px-3 py-1.5 rounded border border-outline bg-surface-card hover:bg-surface-subtle text-on-surface-card font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Editar</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-lg py-4 font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Andrés Felipe Ospina</td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">aospina@acadia.edu.co</td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Instructor</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Activo</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="inline-flex items-center px-3 py-1.5 rounded border border-outline bg-surface-card hover:bg-surface-subtle text-on-surface-card font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Editar</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-lg py-4 font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Mateo Cárdenas León</td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">mcardenas@acadia.edu.co</td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-subtle border border-outline text-on-surface-subtle font-label text-label-md" data-design-text-token="label-md">Aprendiz</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md" data-design-text-token="label-md">Inactivo</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="inline-flex items-center px-3 py-1.5 rounded border border-outline bg-surface-card hover:bg-surface-subtle text-on-surface-card font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Editar</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-lg py-4 font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Laura Camila Torres</td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">ltorres@acadia.edu.co</td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Administrador</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Activo</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="inline-flex items-center px-3 py-1.5 rounded border border-outline bg-surface-card hover:bg-surface-subtle text-on-surface-card font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Editar</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>
