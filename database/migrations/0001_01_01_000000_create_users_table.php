@@ -13,10 +13,22 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+            $table->string('document_type', 20)->default('CC');
+            $table->string('document_number', 30)->unique();
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('role', [
+                'administrador',
+                'coordinador_academico',
+                'instructor',
+                'aprendiz',
+                'director_academico',
+            ])->default('aprendiz');
+            $table->string('phone', 30)->nullable();
+            $table->string('address')->nullable();
+            $table->enum('status', ['activo', 'inactivo', 'retirado', 'egresado'])->default('activo');
             $table->rememberToken();
             $table->timestamps();
         });
