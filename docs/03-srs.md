@@ -3,7 +3,7 @@
 
 **Estándar de referencia:** IEEE Std 830-1998 (*IEEE Recommended Practice for Software Requirements Specifications*)  
 **Versión:** 1.0  
-**Fecha:** 7 de diciembre de 2026  
+**Fecha:** 3 de diciembre de 2026  
 **Estado:** Borrador inicial (Sprint 1 — Análisis y diseño)  
 
 ---
