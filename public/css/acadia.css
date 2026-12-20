@@ -1,0 +1,176 @@
+:root {
+    --acadia-primary: #2563eb;
+    --acadia-primary-hover: #1d4ed8;
+    --acadia-sidebar: #0f172a;
+    --acadia-sidebar-hover: #1e293b;
+    --acadia-sidebar-muted: #94a3b8;
+    --acadia-surface: #f1f5f9;
+    --acadia-card: #ffffff;
+    --acadia-text: #0f172a;
+    --acadia-muted: #475569;
+    --acadia-border: #e2e8f0;
+    --acadia-error: #dc2626;
+    --acadia-error-bg: #ffdad6;
+    --acadia-warning: #d97706;
+    --acadia-success: #006e2d;
+    --acadia-success-bg: #c5ffc8;
+}
+
+body {
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--acadia-surface);
+    color: var(--acadia-text);
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6, .kpi-value {
+    font-family: 'Red Hat Text', system-ui, sans-serif;
+}
+
+.font-mono {
+    font-family: 'Red Hat Mono', monospace;
+}
+
+/* Login */
+.login-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+}
+
+.login-card {
+    border: 1px solid var(--acadia-border);
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+}
+
+/* App Shell */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background-color: var(--acadia-sidebar);
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.sidebar .brand {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.sidebar .nav-link {
+    color: var(--acadia-sidebar-muted);
+    padding: 0.65rem 1rem;
+    margin: 0.15rem 0.75rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    width: calc(100% - 1.5rem);
+    text-align: left;
+}
+
+.sidebar .nav-link:hover {
+    background-color: var(--acadia-sidebar-hover);
+    color: #ffffff;
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--acadia-primary);
+    color: #ffffff;
+}
+
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    background-color: var(--acadia-card);
+    border-bottom: 1px solid var(--acadia-border);
+    padding: 0.85rem 1.5rem;
+}
+
+.content-area {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.card-acadia {
+    background-color: var(--acadia-card);
+    border: 1px solid var(--acadia-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.kpi-card {
+    border-left: 4px solid var(--acadia-primary);
+}
+
+.kpi-card.kpi-risk {
+    border-left-color: var(--acadia-error);
+}
+
+.kpi-card.kpi-success {
+    border-left-color: var(--acadia-success);
+}
+
+.kpi-card.kpi-warning {
+    border-left-color: var(--acadia-warning);
+}
+
+.kpi-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.badge-risk {
+    background-color: var(--acadia-error-bg);
+    color: var(--acadia-error);
+    font-weight: 600;
+}
+
+.badge-ok {
+    background-color: var(--acadia-success-bg);
+    color: var(--acadia-success);
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: var(--acadia-primary);
+    border-color: var(--acadia-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--acadia-primary-hover);
+    border-color: var(--acadia-primary-hover);
+}
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1045;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+}
