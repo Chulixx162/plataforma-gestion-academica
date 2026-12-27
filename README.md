@@ -67,3 +67,8 @@ Plataforma web centralizada para instituciones educativas enfocada en la gestió
   - Integración Frontend ↔ API REST (`public/js/api.js`, `app.js`, `modules.js`) con manejo de tokens Sanctum y navegación RBAC.
   - Validaciones en cliente y servidor, gráficos dinámicos con Chart.js y funcionalidades completas para los 8 módulos.
   - Pruebas de integración (`11 passed, 73 assertions`).
+- **Sprint 4 (Semana 4 — Pruebas y despliegue):**
+  - Pruebas funcionales, de integración y matriz de usabilidad (`docs/06-pruebas-y-despliegue.md`).
+  - Corrección de errores y prevención de doble envío en formularios modales.
+  - Configuración de despliegue en servidor (`docker-compose.prod.yml`).
+  - Manual de Marca (`docs/05-manual-de-marca.md`, `docs/manual-de-marca.html`) y Guía de Sustentación (`docs/07-guia-sustentacion.md`).

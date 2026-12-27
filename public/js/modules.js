@@ -15,6 +15,12 @@
                 form.classList.add('was-validated');
                 return;
             }
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Guardando...';
+            }
             try {
                 await onSubmit(Object.fromEntries(new FormData(form).entries()), form);
                 app().closeModal();
@@ -25,6 +31,11 @@
                     errBox.classList.remove('d-none');
                 } else {
                     app().showAlert(formatValidationErrors(err), 'danger');
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalHtml;
                 }
             }
         });
