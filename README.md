@@ -56,3 +56,14 @@ Plataforma web centralizada para instituciones educativas enfocada en la gestió
   - Documento de requisitos (`52 RF` y `30 RNF`) y Modelo Entidad-Relación (`9 entidades`).
   - Product Backlog (`8 épicas` y `32 historias de usuario`).
   - Prototipo interactivo navegable actualizado en `docs/prototipo/index.html`.
+- **Sprint 2 (Semana 2 — Desarrollo del backend):**
+  - Entorno Docker con Laravel 13, PHP 8.3+ y MySQL 8.0 (`docker-compose.yml`).
+  - Migraciones, modelos Eloquent y `DatabaseSeeder` para las 9 entidades del MER.
+  - Autenticación con Laravel Sanctum y middleware RBAC (`EnsureUserHasRole`) para los 5 roles.
+  - API REST con 55 rutas y CRUD completo para los 8 módulos, recálculo automático de promedios/riesgo y pruebas Feature.
+  - Documentación de endpoints en `docs/api/openapi.yaml` y `docs/04-api-endpoints.md`.
+- **Sprint 3 (Semana 3 — Desarrollo del frontend):**
+  - Vistas Blade con Bootstrap 5 y sistema de diseño AcadIA (`public/css/acadia.css`).
+  - Integración Frontend ↔ API REST (`public/js/api.js`, `app.js`, `modules.js`) con manejo de tokens Sanctum y navegación RBAC.
+  - Validaciones en cliente y servidor, gráficos dinámicos con Chart.js y funcionalidades completas para los 8 módulos.
+  - Pruebas de integración (`11 passed, 73 assertions`).
