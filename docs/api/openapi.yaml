@@ -1,0 +1,874 @@
+openapi: 3.0.3
+info:
+  title: Plataforma de Gestión Académica — API REST
+  version: 1.0.0
+  description: |
+    API REST para la gestión académica (matrículas, evaluaciones, calificaciones,
+    seguimiento de riesgo e informes asistidos por IA) con autenticación Laravel Sanctum
+    y control de acceso basado en 5 roles (RBAC).
+servers:
+  - url: http://localhost:8000/api
+    description: Servidor local (Docker)
+
+tags:
+  - name: Sistema
+  - name: Autenticación
+  - name: Usuarios
+  - name: Aprendices
+  - name: Instructores
+  - name: Programas
+  - name: Cursos
+  - name: Matrículas
+  - name: Evaluaciones y Calificaciones
+  - name: Reportes e IA
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: SanctumToken
+  schemas:
+    ErrorMessage:
+      type: object
+      properties:
+        message:
+          type: string
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          example: admin@pinto.edu.co
+        password:
+          type: string
+          example: Password123!
+    UserInput:
+      type: object
+      required: [document_type, document_number, name, email, password, role]
+      properties:
+        document_type:
+          type: string
+          example: CC
+        document_number:
+          type: string
+          example: "1000000099"
+        name:
+          type: string
+          example: Laura Coordinadora
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        role:
+          type: string
+          enum: [administrador, coordinador_academico, instructor, aprendiz, director_academico]
+        phone:
+          type: string
+          nullable: true
+        address:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [activo, inactivo, retirado, egresado]
+    TrainingProgramInput:
+      type: object
+      required: [code, name, level, duration_months]
+      properties:
+        code:
+          type: string
+          example: ADSO-2026
+        name:
+          type: string
+        level:
+          type: string
+          enum: [tecnico, tecnologo, curso_corto, diplomado]
+        duration_months:
+          type: integer
+          minimum: 1
+        description:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+    CourseInput:
+      type: object
+      required: [training_program_id, instructor_id, code, name, max_capacity, start_date, end_date]
+      properties:
+        training_program_id:
+          type: integer
+        instructor_id:
+          type: integer
+        code:
+          type: string
+          example: FICHA-299010
+        name:
+          type: string
+        competencies:
+          type: string
+          nullable: true
+        max_capacity:
+          type: integer
+          minimum: 1
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [activo, finalizado, inactivo]
+    EnrollmentInput:
+      type: object
+      required: [apprentice_id, course_id]
+      properties:
+        apprentice_id:
+          type: integer
+        course_id:
+          type: integer
+        enrollment_date:
+          type: string
+          format: date
+    EvaluationInput:
+      type: object
+      required: [title, weight_percentage, evaluation_date]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        weight_percentage:
+          type: number
+          format: float
+          minimum: 0.01
+          maximum: 100
+        max_score:
+          type: number
+          format: float
+          default: 5.0
+        evaluation_date:
+          type: string
+          format: date
+    GradeInput:
+      type: object
+      required: [enrollment_id, score]
+      properties:
+        enrollment_id:
+          type: integer
+        score:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 5
+        observations:
+          type: string
+          nullable: true
+    AiReportInput:
+      type: object
+      required: [target_type, target_id]
+      properties:
+        target_type:
+          type: string
+          enum: [course, apprentice]
+        target_id:
+          type: integer
+
+paths:
+  /health:
+    get:
+      tags: [Sistema]
+      summary: Verificar estado de la API
+      responses:
+        "200":
+          description: API operativa
+
+  /auth/login:
+    post:
+      tags: [Autenticación]
+      summary: Iniciar sesión y obtener token Bearer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Inicio de sesión exitoso
+        "401":
+          description: Credenciales inválidas
+        "403":
+          description: Usuario inactivo
+
+  /auth/logout:
+    post:
+      tags: [Autenticación]
+      security: [{ bearerAuth: [] }]
+      summary: Cerrar sesión y revocar token actual
+      responses:
+        "200":
+          description: Sesión cerrada
+
+  /auth/me:
+    get:
+      tags: [Autenticación]
+      security: [{ bearerAuth: [] }]
+      summary: Obtener perfil del usuario autenticado
+      responses:
+        "200":
+          description: Datos del usuario
+
+  /auth/profile:
+    put:
+      tags: [Autenticación]
+      security: [{ bearerAuth: [] }]
+      summary: Actualizar datos de contacto propios
+      responses:
+        "200":
+          description: Perfil actualizado
+
+  /auth/password:
+    put:
+      tags: [Autenticación]
+      security: [{ bearerAuth: [] }]
+      summary: Cambiar contraseña propia
+      responses:
+        "200":
+          description: Contraseña actualizada
+
+  /users:
+    get:
+      tags: [Usuarios]
+      security: [{ bearerAuth: [] }]
+      summary: Listar usuarios (solo Administrador)
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: role
+          schema: { type: string }
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: per_page
+          schema: { type: integer, default: 15 }
+      responses:
+        "200":
+          description: Listado paginado de usuarios
+    post:
+      tags: [Usuarios]
+      security: [{ bearerAuth: [] }]
+      summary: Crear usuario (solo Administrador)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserInput"
+      responses:
+        "201":
+          description: Usuario creado
+
+  /users/{user}:
+    get:
+      tags: [Usuarios]
+      security: [{ bearerAuth: [] }]
+      summary: Ver detalle de usuario
+      parameters:
+        - in: path
+          name: user
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Detalle de usuario
+    put:
+      tags: [Usuarios]
+      security: [{ bearerAuth: [] }]
+      summary: Actualizar usuario
+      parameters:
+        - in: path
+          name: user
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Usuario actualizado
+    delete:
+      tags: [Usuarios]
+      security: [{ bearerAuth: [] }]
+      summary: Eliminar usuario
+      parameters:
+        - in: path
+          name: user
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Usuario eliminado
+        "409":
+          description: Tiene registros académicos asociados
+
+  /users/{user}/status:
+    patch:
+      tags: [Usuarios]
+      security: [{ bearerAuth: [] }]
+      summary: Cambiar estado del usuario
+      parameters:
+        - in: path
+          name: user
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Estado actualizado
+
+  /apprentices:
+    get:
+      tags: [Aprendices]
+      security: [{ bearerAuth: [] }]
+      summary: Listar aprendices (Administrador / Coordinador)
+      responses:
+        "200":
+          description: Listado paginado
+    post:
+      tags: [Aprendices]
+      security: [{ bearerAuth: [] }]
+      summary: Registrar aprendiz
+      responses:
+        "201":
+          description: Aprendiz creado
+
+  /apprentices/{apprentice}:
+    get:
+      tags: [Aprendices]
+      security: [{ bearerAuth: [] }]
+      summary: Detalle de aprendiz con documentos e historial de matrículas
+      parameters:
+        - in: path
+          name: apprentice
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Detalle del aprendiz
+    put:
+      tags: [Aprendices]
+      security: [{ bearerAuth: [] }]
+      summary: Actualizar datos del aprendiz
+      parameters:
+        - in: path
+          name: apprentice
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Aprendiz actualizado
+
+  /apprentices/{apprentice}/status:
+    patch:
+      tags: [Aprendices]
+      security: [{ bearerAuth: [] }]
+      summary: Cambiar estado académico del aprendiz
+      parameters:
+        - in: path
+          name: apprentice
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Estado actualizado
+
+  /apprentices/{apprentice}/documents:
+    get:
+      tags: [Aprendices]
+      security: [{ bearerAuth: [] }]
+      summary: Listar documentos del aprendiz
+      parameters:
+        - in: path
+          name: apprentice
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Lista de documentos
+    post:
+      tags: [Aprendices]
+      security: [{ bearerAuth: [] }]
+      summary: Adjuntar o registrar documento del aprendiz
+      parameters:
+        - in: path
+          name: apprentice
+          required: true
+          schema: { type: integer }
+      responses:
+        "201":
+          description: Documento registrado
+
+  /apprentices/{apprentice}/documents/{document}:
+    delete:
+      tags: [Aprendices]
+      security: [{ bearerAuth: [] }]
+      summary: Eliminar documento del aprendiz
+      parameters:
+        - in: path
+          name: apprentice
+          required: true
+          schema: { type: integer }
+        - in: path
+          name: document
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Documento eliminado
+
+  /instructors:
+    get:
+      tags: [Instructores]
+      security: [{ bearerAuth: [] }]
+      summary: Listar instructores y especialidades
+      responses:
+        "200":
+          description: Listado paginado
+    post:
+      tags: [Instructores]
+      security: [{ bearerAuth: [] }]
+      summary: Registrar instructor con perfil docente
+      responses:
+        "201":
+          description: Instructor creado
+
+  /instructors/{instructor}:
+    get:
+      tags: [Instructores]
+      security: [{ bearerAuth: [] }]
+      summary: Ver detalle e historial de cursos del instructor
+      parameters:
+        - in: path
+          name: instructor
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Detalle del instructor
+    put:
+      tags: [Instructores]
+      security: [{ bearerAuth: [] }]
+      summary: Actualizar instructor y su perfil
+      parameters:
+        - in: path
+          name: instructor
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Instructor actualizado
+
+  /instructors/{instructor}/status:
+    patch:
+      tags: [Instructores]
+      security: [{ bearerAuth: [] }]
+      summary: Activar o inactivar instructor
+      parameters:
+        - in: path
+          name: instructor
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Estado actualizado
+
+  /instructor/courses:
+    get:
+      tags: [Instructores]
+      security: [{ bearerAuth: [] }]
+      summary: Consultar carga académica del instructor autenticado
+      responses:
+        "200":
+          description: Cursos asignados
+
+  /training-programs:
+    get:
+      tags: [Programas]
+      security: [{ bearerAuth: [] }]
+      summary: Listar programas de formación
+      responses:
+        "200":
+          description: Listado paginado
+    post:
+      tags: [Programas]
+      security: [{ bearerAuth: [] }]
+      summary: Crear programa de formación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TrainingProgramInput"
+      responses:
+        "201":
+          description: Programa creado
+
+  /training-programs/{trainingProgram}:
+    get:
+      tags: [Programas]
+      security: [{ bearerAuth: [] }]
+      summary: Ver programa con cursos y aprendices
+      parameters:
+        - in: path
+          name: trainingProgram
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Detalle del programa
+    put:
+      tags: [Programas]
+      security: [{ bearerAuth: [] }]
+      summary: Actualizar programa de formación
+      parameters:
+        - in: path
+          name: trainingProgram
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Programa actualizado
+    delete:
+      tags: [Programas]
+      security: [{ bearerAuth: [] }]
+      summary: Eliminar programa sin cursos asociados
+      parameters:
+        - in: path
+          name: trainingProgram
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Programa eliminado
+
+  /training-programs/{trainingProgram}/status:
+    patch:
+      tags: [Programas]
+      security: [{ bearerAuth: [] }]
+      summary: Activar o inactivar programa
+      parameters:
+        - in: path
+          name: trainingProgram
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Estado actualizado
+
+  /courses:
+    get:
+      tags: [Cursos]
+      security: [{ bearerAuth: [] }]
+      summary: Listar cursos/fichas con filtros combinables
+      responses:
+        "200":
+          description: Listado paginado
+    post:
+      tags: [Cursos]
+      security: [{ bearerAuth: [] }]
+      summary: Crear curso/ficha en programa activo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CourseInput"
+      responses:
+        "201":
+          description: Curso creado
+
+  /courses/{course}:
+    get:
+      tags: [Cursos]
+      security: [{ bearerAuth: [] }]
+      summary: Ver detalle, competencias, matriculados y evaluaciones del curso
+      parameters:
+        - in: path
+          name: course
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Detalle del curso
+    put:
+      tags: [Cursos]
+      security: [{ bearerAuth: [] }]
+      summary: Actualizar curso
+      parameters:
+        - in: path
+          name: course
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Curso actualizado
+    delete:
+      tags: [Cursos]
+      security: [{ bearerAuth: [] }]
+      summary: Eliminar curso sin matrículas
+      parameters:
+        - in: path
+          name: course
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Curso eliminado
+
+  /courses/{course}/status:
+    patch:
+      tags: [Cursos]
+      security: [{ bearerAuth: [] }]
+      summary: Cambiar estado del curso (activo, finalizado, inactivo)
+      parameters:
+        - in: path
+          name: course
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Estado actualizado
+
+  /courses/{course}/instructor:
+    patch:
+      tags: [Cursos]
+      security: [{ bearerAuth: [] }]
+      summary: Asignar o reasignar instructor activo al curso
+      parameters:
+        - in: path
+          name: course
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Instructor asignado
+
+  /enrollments:
+    get:
+      tags: [Matrículas]
+      security: [{ bearerAuth: [] }]
+      summary: Listar matrículas (filtrable por curso, aprendiz, estado y riesgo)
+      responses:
+        "200":
+          description: Listado paginado
+    post:
+      tags: [Matrículas]
+      security: [{ bearerAuth: [] }]
+      summary: Matricular aprendiz activo en curso activo validando cupo y duplicados
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnrollmentInput"
+      responses:
+        "201":
+          description: Matrícula creada
+        "409":
+          description: Matrícula duplicada
+        "422":
+          description: Cupo máximo alcanzado o entidad inactiva
+
+  /enrollments/{enrollment}:
+    get:
+      tags: [Matrículas]
+      security: [{ bearerAuth: [] }]
+      summary: Ver detalle de matrícula y calificaciones
+      parameters:
+        - in: path
+          name: enrollment
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Detalle de matrícula
+
+  /enrollments/{enrollment}/status:
+    patch:
+      tags: [Matrículas]
+      security: [{ bearerAuth: [] }]
+      summary: Actualizar estado de matrícula
+      parameters:
+        - in: path
+          name: enrollment
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Estado actualizado
+
+  /my-enrollments:
+    get:
+      tags: [Matrículas]
+      security: [{ bearerAuth: [] }]
+      summary: Consultar matrículas, evaluaciones y promedio propio (Aprendiz)
+      responses:
+        "200":
+          description: Historial del aprendiz
+
+  /courses/{course}/evaluations:
+    get:
+      tags: [Evaluaciones y Calificaciones]
+      security: [{ bearerAuth: [] }]
+      summary: Listar evaluaciones del curso y porcentaje disponible
+      parameters:
+        - in: path
+          name: course
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Evaluaciones del curso
+    post:
+      tags: [Evaluaciones y Calificaciones]
+      security: [{ bearerAuth: [] }]
+      summary: Crear actividad evaluativa (ponderación acumulada <= 100%)
+      parameters:
+        - in: path
+          name: course
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EvaluationInput"
+      responses:
+        "201":
+          description: Evaluación creada
+        "422":
+          description: Ponderación supera 100%
+
+  /evaluations/{evaluation}:
+    put:
+      tags: [Evaluaciones y Calificaciones]
+      security: [{ bearerAuth: [] }]
+      summary: Editar evaluación y recalcular promedios si cambia ponderación
+      parameters:
+        - in: path
+          name: evaluation
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Evaluación actualizada
+    delete:
+      tags: [Evaluaciones y Calificaciones]
+      security: [{ bearerAuth: [] }]
+      summary: Eliminar evaluación y recalcular promedios
+      parameters:
+        - in: path
+          name: evaluation
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Evaluación eliminada
+
+  /evaluations/{evaluation}/grades:
+    get:
+      tags: [Evaluaciones y Calificaciones]
+      security: [{ bearerAuth: [] }]
+      summary: Listar calificaciones de una evaluación
+      parameters:
+        - in: path
+          name: evaluation
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Calificaciones registradas
+    post:
+      tags: [Evaluaciones y Calificaciones]
+      security: [{ bearerAuth: [] }]
+      summary: Registrar o actualizar calificación (0.0 a 5.0) con recálculo automático
+      parameters:
+        - in: path
+          name: evaluation
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GradeInput"
+      responses:
+        "200":
+          description: Calificación guardada y promedio recalculado
+
+  /courses/{course}/at-risk:
+    get:
+      tags: [Evaluaciones y Calificaciones]
+      security: [{ bearerAuth: [] }]
+      summary: Listar aprendices en riesgo académico (promedio < 3.0) del curso
+      parameters:
+        - in: path
+          name: course
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Lista de matrículas en riesgo
+
+  /reports/dashboard:
+    get:
+      tags: [Reportes e IA]
+      security: [{ bearerAuth: [] }]
+      summary: Obtener KPIs, promedios por curso y distribución de desempeño según rol
+      responses:
+        "200":
+          description: Datos del dashboard
+
+  /ai-reports:
+    get:
+      tags: [Reportes e IA]
+      security: [{ bearerAuth: [] }]
+      summary: Listar historial de informes con IA
+      responses:
+        "200":
+          description: Historial paginado
+    post:
+      tags: [Reportes e IA]
+      security: [{ bearerAuth: [] }]
+      summary: Generar informe de análisis con IA (solo Administrador)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiReportInput"
+      responses:
+        "201":
+          description: Informe generado
+
+  /ai-reports/{aiReport}:
+    get:
+      tags: [Reportes e IA]
+      security: [{ bearerAuth: [] }]
+      summary: Ver detalle de un informe con IA
+      parameters:
+        - in: path
+          name: aiReport
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Detalle del informe
