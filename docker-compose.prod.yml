@@ -1,0 +1,51 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pinto_app_prod
+    restart: unless-stopped
+    working_dir: /var/www/html
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+    ports:
+      - "80:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "php artisan config:cache &&
+             php artisan route:cache &&
+             php artisan view:cache &&
+             php artisan migrate --force &&
+             php artisan serve --host=0.0.0.0 --port=8000"
+    networks:
+      - pinto_prod_net
+
+  db:
+    image: mysql:8.0
+    container_name: pinto_mysql_prod
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-pinto_academico}
+      MYSQL_USER: ${DB_USERNAME:-pinto_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-pinto_secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_secret}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_prod_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-root_secret}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - pinto_prod_net
+
+volumes:
+  mysql_prod_data:
+
+networks:
+  pinto_prod_net:
+    driver: bridge
