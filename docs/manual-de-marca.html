@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manual de Marca — AcadIA</title>
+    <title>Manual de Identidad Visual y Marca — AcadIA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
@@ -12,109 +12,137 @@
         body { font-family: 'Instrument Sans', sans-serif; background: #f1f5f9; color: #0f172a; }
         h1, h2, h3, h4, .brand-font { font-family: 'Red Hat Text', sans-serif; }
         .mono { font-family: 'Red Hat Mono', monospace; }
+        .cover-card { background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1d4ed8 100%); color: #fff; border-radius: 16px; padding: 2.5rem; margin-bottom: 1.5rem; }
         .page-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2rem; margin-bottom: 1.5rem; }
-        .swatch { height: 74px; border-radius: 10px; border: 1px solid rgba(15, 23, 42, 0.08); }
-        .logo-box { border-radius: 12px; padding: 1.75rem; display: flex; align-items: center; justify-content: center; gap: 0.85rem; }
-        .isotipo { width: 48px; height: 48px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+        .swatch { height: 68px; border-radius: 10px; border: 1px solid rgba(15, 23, 42, 0.08); }
+        .logo-box { border-radius: 12px; padding: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 110px; }
+        .isotipo { width: 44px; height: 44px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .bad-box { border: 1px dashed #fca5a5; background: #fff5f5; border-radius: 12px; padding: 1rem; text-align: center; }
         @media print {
             body { background: #fff; }
             .no-print { display: none !important; }
-            .page-card { border: 1px solid #cbd5e1; break-inside: avoid; }
+            .page-card, .cover-card { break-inside: avoid; }
         }
     </style>
 </head>
 <body class="py-4">
 <div class="container" style="max-width: 980px;">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <span class="badge text-bg-primary mb-1">Versión 1.0</span>
-            <h1 class="h2 fw-bold mb-0">Manual de Marca — AcadIA</h1>
-            <p class="text-muted small mb-0">Plataforma de Gestión Académica con Inteligencia Artificial</p>
+    <div class="cover-card d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <span class="isotipo" style="width:56px;height:56px;background:#2563eb;color:#fff;border-radius:12px;">
+                <svg width="30" height="30" fill="currentColor" viewBox="0 0 16 16"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917z"/></svg>
+            </span>
+            <div>
+                <span class="badge bg-primary bg-opacity-75 mb-1">Manual de Identidad Visual · v2.0</span>
+                <h1 class="h2 fw-bold mb-0">AcadIA</h1>
+                <p class="text-white-50 small mb-0">Plataforma de Gestión Académica con Inteligencia Artificial</p>
+            </div>
         </div>
-        <button class="btn btn-primary btn-sm no-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+        <button class="btn btn-light btn-sm fw-semibold no-print" onclick="window.print()">Imprimir / Exportar PDF</button>
     </div>
 
     <div class="page-card">
-        <h2 class="h5 fw-bold mb-3">1. Identidad y Propósito</h2>
-        <p class="mb-2"><strong>AcadIA</strong> (<em>Academia + Inteligencia Artificial</em>) proyecta confianza institucional, claridad operativa y precisión analítica para los cinco roles de la plataforma: Administrador, Coordinador académico, Instructor, Aprendiz y Director académico.</p>
-        <div class="row g-3 mt-1 small">
-            <div class="col-md-4"><div class="p-3 rounded-3 bg-light"><strong>Institucional:</strong> Estética sobria y limpia estilo Bootstrap 5 / Slate &amp; Blue.</div></div>
-            <div class="col-md-4"><div class="p-3 rounded-3 bg-light"><strong>Legible:</strong> Jerarquía clara para KPIs, calificaciones y alertas de riesgo.</div></div>
-            <div class="col-md-4"><div class="p-3 rounded-3 bg-light"><strong>Analítica:</strong> Visualización de datos con Chart.js e informes asistidos por IA.</div></div>
+        <h2 class="h5 fw-bold mb-3">1. Índice y ADN de Marca</h2>
+        <div class="row g-3 small">
+            <div class="col-md-5">
+                <ol class="mb-0 ps-3">
+                    <li>Introducción y ADN de Marca</li>
+                    <li>Logotipo, Retícula, Reserva y Usos</li>
+                    <li>Paleta Cromática (HEX, RGB, CMYK)</li>
+                    <li>Tipografía Corporativa y Sustituta</li>
+                    <li>Arquitectura de Marca y Cierres</li>
+                    <li>Aplicaciones y Redacción UX</li>
+                </ol>
+            </div>
+            <div class="col-md-7">
+                <div class="p-3 rounded-3 bg-light h-100">
+                    <div class="fw-bold mb-1">Propósito y Personalidad</div>
+                    <p class="mb-0 text-muted"><strong>AcadIA</strong> (<em>Academia + Inteligencia Artificial</em>) unifica la gestión de matrículas, evaluaciones y analítica predictiva con una identidad <strong>institucional, sobria, precisa y legible</strong> para sus 5 roles.</p>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="page-card">
-        <h2 class="h5 fw-bold mb-3">2. Logotipo e Isotipo</h2>
-        <div class="row g-3">
+        <h2 class="h5 fw-bold mb-3">2. El Logotipo: Retícula, Reserva y Versiones</h2>
+        <div class="p-3 border rounded-3 bg-light mb-3 text-center">
+            <svg viewBox="0 0 420 130" width="380" height="118" aria-label="Retícula constructiva AcadIA">
+                <defs>
+                    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+                        <path d="M 14 0 L 0 0 0 14" fill="none" stroke="#cbd5e1" stroke-width="0.6"/>
+                    </pattern>
+                </defs>
+                <rect x="10" y="10" width="400" height="110" rx="8" fill="url(#grid)" stroke="#94a3b8" stroke-dasharray="4 3"/>
+                <rect x="42" y="34" width="336" height="62" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+                <rect x="56" y="37" width="56" height="56" rx="11" fill="#2563eb"/>
+                <path d="M84 52l-16 7.5 16 6.4 16-6.4L84 52zm-10 11v7.5c0 2.5 4.5 4.5 10 4.5s10-2 10-4.5V63l-10 4-10-4z" fill="#fff"/>
+                <text x="128" y="69" font-family="Red Hat Text, sans-serif" font-weight="700" font-size="30" fill="#0f172a">AcadIA</text>
+                <text x="129" y="87" font-family="Instrument Sans, sans-serif" font-size="11" fill="#475569">Gestión Académica</text>
+                <text x="77" y="27" font-family="Red Hat Mono, monospace" font-size="10" fill="#2563eb">1X</text>
+                <text x="15" y="68" font-family="Red Hat Mono, monospace" font-size="10" fill="#dc2626">0.5X</text>
+                <text x="109" y="27" font-family="Red Hat Mono, monospace" font-size="9" fill="#475569">0.25X</text>
+            </svg>
+            <div class="small text-muted mt-1">Área de protección mínima: <code>0.5X</code> · Tamaño mínimo digital: <code>28px × 28px</code> (isotipo) / <code>120px</code> (conjunto) · Impreso: <code>8mm</code> / <code>32mm</code>.</div>
+        </div>
+
+        <div class="row g-3 mb-4">
             <div class="col-md-4">
                 <div class="logo-box border bg-white">
                     <span class="isotipo" style="background:#2563eb;color:#fff;">
-                        <svg width="26" height="26" fill="currentColor" viewBox="0 0 16 16"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917z"/></svg>
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917z"/></svg>
                     </span>
-                    <div><div class="brand-font fw-bold fs-4 lh-1">AcadIA</div><small class="text-muted">Principal (fondo claro)</small></div>
+                    <div><div class="brand-font fw-bold fs-4 lh-1">AcadIA</div><small class="text-muted">Positivo principal</small></div>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="logo-box text-white" style="background:#0f172a;">
                     <span class="isotipo" style="background:#2563eb;color:#fff;">
-                        <svg width="26" height="26" fill="currentColor" viewBox="0 0 16 16"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917z"/></svg>
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917z"/></svg>
                     </span>
-                    <div><div class="brand-font fw-bold fs-4 lh-1">AcadIA</div><small class="text-secondary">Negativa (sidebar)</small></div>
+                    <div><div class="brand-font fw-bold fs-4 lh-1">AcadIA</div><small class="text-secondary">Negativo (sidebar)</small></div>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="logo-box border bg-light">
                     <span class="isotipo" style="background:#0f172a;color:#fff;">
-                        <svg width="26" height="26" fill="currentColor" viewBox="0 0 16 16"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917z"/></svg>
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917z"/></svg>
                     </span>
-                    <div><div class="brand-font fw-bold fs-4 lh-1">AcadIA</div><small class="text-muted">Monocromática</small></div>
+                    <div><div class="brand-font fw-bold fs-4 lh-1">AcadIA</div><small class="text-muted">Monocromático</small></div>
                 </div>
             </div>
         </div>
-        <div class="row g-3 mt-2 small text-muted">
-            <div class="col-md-6"><strong>Área de respeto y tamaño mínimo:</strong> Margen libre de <code>0.5×</code> altura del isotipo. Tamaño mínimo digital: <code>28px × 28px</code>.</div>
-            <div class="col-md-6"><strong>Prohibiciones:</strong> No distorsionar proporciones, no usar colores fuera de paleta, no añadir sombras pesadas ni efectos 3D.</div>
+
+        <h3 class="h6 fw-bold mb-2">Usos Incorrectos (Prohibido)</h3>
+        <div class="row g-2 small">
+            <div class="col-6 col-md-3"><div class="bad-box"><div class="brand-font fw-bold fs-5" style="transform:scaleX(1.45);">AcadIA</div><div class="text-danger mt-1">✖ Deformar proporciones</div></div></div>
+            <div class="col-6 col-md-3"><div class="bad-box"><div class="brand-font fw-bold fs-5" style="color:#9333ea;">AcadIA</div><div class="text-danger mt-1">✖ Colores no autorizados</div></div></div>
+            <div class="col-6 col-md-3"><div class="bad-box"><div class="brand-font fw-bold fs-5" style="transform:rotate(-8deg);">AcadIA</div><div class="text-danger mt-1">✖ Rotar o inclinar</div></div></div>
+            <div class="col-6 col-md-3"><div class="bad-box" style="background:#334155;"><div class="brand-font fw-bold fs-5" style="color:#1e293b;">AcadIA</div><div class="text-white mt-1">✖ Bajo contraste</div></div></div>
         </div>
     </div>
 
     <div class="page-card">
-        <h2 class="h5 fw-bold mb-3">3. Paleta Cromática Oficial</h2>
+        <h2 class="h5 fw-bold mb-3">3. Paleta Cromática (HEX · RGB · CMYK)</h2>
         <div class="row g-3 small">
-            <div class="col-6 col-md-3"><div class="swatch mb-1" style="background:#2563eb;"></div><strong>Primary</strong><div class="mono text-muted">#2563eb</div></div>
-            <div class="col-6 col-md-3"><div class="swatch mb-1" style="background:#0f172a;"></div><strong>Sidebar / Slate</strong><div class="mono text-muted">#0f172a</div></div>
-            <div class="col-6 col-md-3"><div class="swatch mb-1" style="background:#f1f5f9;"></div><strong>Surface</strong><div class="mono text-muted">#f1f5f9</div></div>
-            <div class="col-6 col-md-3"><div class="swatch mb-1" style="background:#ffffff;"></div><strong>Surface Card</strong><div class="mono text-muted">#ffffff</div></div>
-            <div class="col-6 col-md-4"><div class="swatch mb-1" style="background:#006e2d;"></div><strong>Óptimo / Éxito</strong><div class="mono text-muted">#006e2d (≥ 4.0)</div></div>
-            <div class="col-6 col-md-4"><div class="swatch mb-1" style="background:#d97706;"></div><strong>Seguimiento</strong><div class="mono text-muted">#d97706 (3.0–3.99)</div></div>
-            <div class="col-6 col-md-4"><div class="swatch mb-1" style="background:#dc2626;"></div><strong>En riesgo académico</strong><div class="mono text-muted">#dc2626 (&lt; 3.0)</div></div>
+            <div class="col-6 col-md-4"><div class="swatch mb-1" style="background:#2563eb;"></div><strong>Azul AcadIA (Primary)</strong><div class="mono text-muted">#2563eb · RGB(37,99,235) · CMYK(84,58,0,8)</div></div>
+            <div class="col-6 col-md-4"><div class="swatch mb-1" style="background:#0f172a;"></div><strong>Pizarra Oscuro (Sidebar)</strong><div class="mono text-muted">#0f172a · RGB(15,23,42) · CMYK(64,45,0,84)</div></div>
+            <div class="col-6 col-md-4"><div class="swatch mb-1" style="background:#f1f5f9;"></div><strong>Pizarra Claro (Surface)</strong><div class="mono text-muted">#f1f5f9 · RGB(241,245,249) · CMYK(3,2,0,2)</div></div>
+            <div class="col-6 col-md-4"><div class="swatch mb-1" style="background:#006e2d;"></div><strong>Óptimo (≥ 4.00)</strong><div class="mono text-muted">#006e2d · RGB(0,110,45) · CMYK(100,0,59,57)</div></div>
+            <div class="col-6 col-md-4"><div class="swatch mb-1" style="background:#d97706;"></div><strong>Seguimiento (3.00–3.99)</strong><div class="mono text-muted">#d97706 · RGB(217,119,6) · CMYK(0,45,97,15)</div></div>
+            <div class="col-6 col-md-4"><div class="swatch mb-1" style="background:#dc2626;"></div><strong>Riesgo (&lt; 3.00)</strong><div class="mono text-muted">#dc2626 · RGB(220,38,38) · CMYK(0,83,83,14)</div></div>
         </div>
     </div>
 
     <div class="page-card">
-        <h2 class="h5 fw-bold mb-3">4. Tipografía y Componentes</h2>
-        <div class="row g-3">
-            <div class="col-md-4">
-                <div class="p-3 border rounded-3 h-100">
-                    <div class="small text-muted">Títulos y KPIs</div>
-                    <div class="brand-font fs-4 fw-bold">Red Hat Text</div>
-                    <div class="small text-muted mt-1">Pesos 600 y 700</div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="p-3 border rounded-3 h-100">
-                    <div class="small text-muted">Interfaz y Formularios</div>
-                    <div class="fs-4 fw-semibold">Instrument Sans</div>
-                    <div class="small text-muted mt-1">Pesos 400, 500, 600</div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="p-3 border rounded-3 h-100">
-                    <div class="small text-muted">Códigos y Notas</div>
-                    <div class="mono fs-4 fw-semibold">FICHA-299010</div>
-                    <div class="mono small text-muted mt-1">Red Hat Mono · 4.20 / 5.00</div>
-                </div>
-            </div>
+        <h2 class="h5 fw-bold mb-3">4. Tipografía, Arquitectura y Cierre</h2>
+        <div class="row g-3 mb-3">
+            <div class="col-md-4"><div class="p-3 border rounded-3 h-100"><div class="small text-muted">Primaria · Títulos y KPIs</div><div class="brand-font fs-4 fw-bold">Red Hat Text</div><div class="small text-muted">Pesos 600–700 · Sustituta: Arial Bold</div></div></div>
+            <div class="col-md-4"><div class="p-3 border rounded-3 h-100"><div class="small text-muted">Secundaria · Interfaz</div><div class="fs-4 fw-semibold">Instrument Sans</div><div class="small text-muted">Pesos 400–700 · Sustituta: Segoe UI</div></div></div>
+            <div class="col-md-4"><div class="p-3 border rounded-3 h-100"><div class="small text-muted">Técnica · Métricas</div><div class="mono fs-4 fw-semibold">4.20 / 5.00</div><div class="small text-muted">Red Hat Mono · Sustituta: Consolas</div></div></div>
+        </div>
+        <div class="p-3 rounded-3 bg-light small d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div><strong>Arquitectura monolítica:</strong> <code>AcadIA</code> · <code>AcadIA Analítica &amp; IA</code></div>
+            <div class="text-muted"><strong>Cierre institucional:</strong> AcadIA — Plataforma de Gestión Académica con IA</div>
         </div>
     </div>
 </div>
